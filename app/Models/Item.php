@@ -65,7 +65,9 @@ class Item extends Model
         'qty_per_pack',
         'pack_name',
         'low_sell_item_id',
-        'hsn_code'
+        'hsn_code',
+        'ean',
+        'lagerplatz'
     ];
 
     /**
@@ -413,6 +415,8 @@ class Item extends Model
                 $idBuilder->groupStart();
                 $idBuilder->like('name', $search);
                 $idBuilder->orLike('item_number', $search);
+                $idBuilder->orLike('items.ean', $search);
+                $idBuilder->orLike('items.lagerplatz', $search);
                 $idBuilder->orLike('items.item_id', $search);
                 $idBuilder->orLike('company_name', $search);
                 $idBuilder->orLike('items.category', $search);
@@ -483,6 +487,8 @@ class Item extends Model
         $builder->select('MAX(items.supplier_id) AS supplier_id');
         $builder->select('MAX(items.item_number) AS item_number');
         $builder->select('MAX(items.description) AS description');
+        $builder->select('MAX(items.ean) AS ean');
+        $builder->select('MAX(items.lagerplatz) AS lagerplatz');
         $builder->select('MAX(items.cost_price) AS cost_price');
         $builder->select('MAX(items.unit_price) AS unit_price');
         $builder->select('MAX(items.reorder_level) AS reorder_level');

@@ -314,6 +314,31 @@
         <?php } ?>
 
         <div class="form-group form-group-sm">
+            <?= form_label(lang('Items.ean'), 'ean', ['class' => 'control-label col-xs-3']) ?>
+            <div class="col-xs-4">
+                <?= form_input([
+                    'name'  => 'ean',
+                    'id'    => 'ean',
+                    'class' => 'form-control input-sm',
+                    'value' => $item_info->ean ?? ''
+                ]) ?>
+            </div>
+        </div>
+
+        <div class="form-group form-group-sm">
+            <?= form_label(lang('Items.lagerplatz'), 'lagerplatz', ['class' => 'control-label col-xs-3']) ?>
+            <div class="col-xs-4">
+                <?= form_input([
+                    'name'      => 'lagerplatz',
+                    'id'        => 'lagerplatz',
+                    'class'     => 'form-control input-sm',
+                    'maxlength' => '255',
+                    'value'     => $item_info->lagerplatz ?? ''
+                ]) ?>
+            </div>
+        </div>
+
+        <div class="form-group form-group-sm">
             <?= form_label(lang('Items.receiving_quantity'), 'receiving_quantity', ['class' => 'control-label col-xs-3 text-danger required']) ?>
             <div class="col-xs-4">
                 <?= form_input([

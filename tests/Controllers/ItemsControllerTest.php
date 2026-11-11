@@ -314,7 +314,7 @@ class ItemsControllerTest extends CIUnitTestCase
         $this->assertStringContainsString('"Reorder Level"', $csv);
         $this->assertStringContainsString('Description,"Allow Alt Description"', $csv);
         $this->assertStringContainsString('"Item has Serial Number"', $csv);
-        $this->assertStringContainsString('Image,HSN', $csv);
+        $this->assertStringContainsString('Image,HSN,EAN,Lagerplatz', $csv);
         $this->assertStringContainsString('"location_Warehouse"', $csv);
         $this->assertStringContainsString("\xEF\xBB\xBF", $csv);
     }

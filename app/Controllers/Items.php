@@ -24,6 +24,13 @@ use Config\Services;
 use Exception;
 use ReflectionException;
 
+use function ltrim;
+use function mb_check_encoding;
+use function mb_strlen;
+use function preg_match;
+use function strcmp;
+use function strlen;
+
 require_once('Secure_Controller.php');
 
 class Items extends Secure_Controller
@@ -732,6 +739,26 @@ class Items extends Secure_Controller
         return null;
     }
 
+    private function isValidEan(mixed $ean): bool
+    {
+        if (!is_string($ean) || preg_match('/^[+-]?[0-9]+\z/', $ean) !== 1) {
+            return false;
+        }
+
+        $digits = ltrim($ean, '+-0');
+        $limit = $ean[0] === '-' ? '9223372036854775808' : '9223372036854775807';
+
+        return strlen($digits) < strlen($limit)
+            || (strlen($digits) === strlen($limit) && strcmp($digits, $limit) <= 0);
+    }
+
+    private function isValidLagerplatz(mixed $lagerplatz): bool
+    {
+        return is_string($lagerplatz)
+            && mb_check_encoding($lagerplatz, 'UTF-8')
+            && mb_strlen($lagerplatz, 'UTF-8') <= 255;
+    }
+
     private function validateBulkUpdateFields(): ?ResponseInterface
     {
         $taxNamesInput = $this->request->getPost('tax_names');
@@ -769,6 +796,16 @@ class Items extends Secure_Controller
 
         if ($validationError !== null) {
             return $validationError;
+        }
+
+        $lagerplatz = $this->request->getPost('lagerplatz');
+        if ($lagerplatz !== null && !$this->isValidLagerplatz($lagerplatz)) {
+            return $this->response->setJSON(['success' => false, 'message' => lang('Items.lagerplatz_invalid'), 'id' => $itemId]);
+        }
+
+        $ean = $this->request->getPost('ean');
+        if ($ean !== null && $ean !== '' && !$this->isValidEan($ean)) {
+            return $this->response->setJSON(['success' => false, 'message' => lang('Items.ean_invalid'), 'id' => $itemId]);
         }
 
         $uploadData = $this->upload_image();
@@ -811,6 +848,14 @@ class Items extends Secure_Controller
             'deleted'               => $this->request->getPost('is_deleted') != null,
             'hsn_code'              => $this->request->getPost('hsn_code') === null ? '' : $this->request->getPost('hsn_code')
         ];
+
+        if ($ean !== null) {
+            $itemData['ean'] = $ean === '' ? null : $ean;
+        }
+
+        if ($lagerplatz !== null) {
+            $itemData['lagerplatz'] = $lagerplatz === '' ? null : $lagerplatz;
+        }
 
         if ($itemData['item_type'] == ITEM_TEMP) {
             $itemData['stock_type'] = HAS_NO_STOCK;
@@ -1110,9 +1155,9 @@ class Items extends Secure_Controller
     {
         helper('importfile');
         $name = 'import_items.csv';
-        $allowed_locations = $this->stock_location->get_allowed_locations();
+        $allowedLocations = $this->stock_location->get_allowed_locations();
         $allowedAttributes = $this->attribute->getDefinitionNames();
-        $data = generate_import_items_csv($allowed_locations, $allowedAttributes);
+        $data = generate_import_items_csv($allowedLocations, $allowedAttributes);
 
         return $this->response->download($name, $data);
     }
@@ -1181,8 +1226,21 @@ class Items extends Secure_Controller
                             'reorder_level' => $row['Reorder Level'],
                             'deleted'       => false,
                             'hsn_code'      => $row['HSN'],
-                            'pic_filename'  => $row['Image']
+                            'pic_filename'  => $row['Image'],
+                            'lagerplatz'    => $row['Lagerplatz'] ?? ''
                         ];
+
+                        $ean = $row['EAN'] ?? '';
+                        if ($ean !== '') {
+                            if (!$this->isValidEan($ean)) {
+                                $failedRow = $key + 2;
+                                $failCodes[] = $failedRow;
+                                log_message('error', "CSV Item import failed on line $failedRow due to an invalid EAN.");
+                                continue;
+                            }
+
+                            $itemData['ean'] = $ean;
+                        }
 
                         if (!empty($row['Supplier ID'])) {
                             $itemData['supplier_id'] = $this->supplier->exists($row['Supplier ID']) ? $row['Supplier ID'] : null;
@@ -1317,6 +1375,11 @@ class Items extends Secure_Controller
      */
     private function validateCSVData(array $row, array $itemData, array $allowedStockLocations, array $definitionNames, array $attributeData): bool    // TODO: Long function and large number of parameters in the declaration... perhaps refactoring is needed
     {
+        if (!$this->isValidLagerplatz($itemData['lagerplatz'] ?? '')) {
+            log_message('error', 'CSV Item import failed due to an invalid Lagerplatz.');
+            return true;
+        }
+
         $itemId = $row['Id'];
         $isUpdate = (bool)$itemId;
 

@@ -5,14 +5,14 @@
  * @param array $attributes
  * @return string
  */
-function generate_import_items_csv(array $stock_locations, array $attributes): string
+function generate_import_items_csv(array $stockLocations, array $attributes): string
 {
-    $csv_headers = pack('CCC', 0xef, 0xbb, 0xbf);    // Encode the Byte-Order Mark (BOM) so that UTF-8 File headers display properly in Microsoft Excel
-    $csv_headers .= 'Id,Barcode,"Item Name",Category,"Supplier ID","Cost Price","Unit Price","Tax 1 Name","Tax 1 Percent","Tax 2 Name","Tax 2 Percent","Reorder Level",Description,"Allow Alt Description","Item has Serial Number",Image,HSN';
-    $csv_headers .= generate_stock_location_headers($stock_locations);
-    $csv_headers .= generate_attribute_headers($attributes);
+    $csvHeaders = pack('CCC', 0xef, 0xbb, 0xbf);    // Encode the Byte-Order Mark (BOM) so that UTF-8 File headers display properly in Microsoft Excel
+    $csvHeaders .= 'Id,Barcode,"Item Name",Category,"Supplier ID","Cost Price","Unit Price","Tax 1 Name","Tax 1 Percent","Tax 2 Name","Tax 2 Percent","Reorder Level",Description,"Allow Alt Description","Item has Serial Number",Image,HSN,EAN,Lagerplatz';
+    $csvHeaders .= generate_stock_location_headers($stockLocations);
+    $csvHeaders .= generate_attribute_headers($attributes);
 
-    return $csv_headers;
+    return $csvHeaders;
 }
 
 /**
@@ -109,21 +109,21 @@ function bom_exists(&$file_handle): bool
  * the same function that builds the downloadable template, so location and
  * attribute columns stay in sync automatically.
  *
- * @param array $csv_rows Rows returned by get_csv_file().
- * @param array $stock_locations Stock locations, as returned by Stock_location::get_allowed_locations().
- * @param array $attribute_names Attribute definition names, as returned by Attribute::get_definition_names().
+ * @param array $csvRows Rows returned by get_csv_file().
+ * @param array $stockLocations Stock locations, as returned by Stock_location::get_allowed_locations().
+ * @param array $attributeNames Attribute definition names, as returned by Attribute::get_definition_names().
  * @return bool True when the required columns are present.
  */
-function csvImportHasRequiredItemHeaders(array $csv_rows, array $stock_locations, array $attribute_names): bool
+function csvImportHasRequiredItemHeaders(array $csvRows, array $stockLocations, array $attributeNames): bool
 {
-    if (empty($csv_rows)) {
+    if (empty($csvRows)) {
         return false;
     }
 
-    $template_header_line = substr(generate_import_items_csv($stock_locations, $attribute_names), 3);
-    $required_headers = str_getcsv($template_header_line);
+    $templateHeaderLine = substr(generate_import_items_csv($stockLocations, $attributeNames), 3);
+    $templateHeaders = str_getcsv($templateHeaderLine);
 
-    $present_headers = array_keys(reset($csv_rows));
+    $presentHeaders = array_keys(reset($csvRows));
 
-    return empty(array_diff($required_headers, $present_headers));
+    return empty(array_diff($templateHeaders, $presentHeaders, ['EAN', 'Lagerplatz']));
 }

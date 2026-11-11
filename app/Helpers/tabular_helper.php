@@ -396,7 +396,9 @@ function item_headers(): array
         ['company_name'  => lang('Suppliers.company_name')],
         ['cost_price'    => lang('Items.cost_price')],
         ['unit_price'    => lang('Items.unit_price')],
-        ['quantity'      => lang('Items.quantity')]
+        ['quantity'      => lang('Items.quantity')],
+        ['ean'           => lang('Items.ean')],
+        ['lagerplatz'    => lang('Items.lagerplatz')]
     ];
 }
 
@@ -495,6 +497,8 @@ function getItemDataRow(object $item, array $definitionNames, array $taxPercents
         'cost_price'    => to_currency($item->cost_price),
         'unit_price'    => to_currency($item->unit_price),
         'quantity'      => to_quantity_decimals($item->quantity),
+        'ean'           => isset($item->ean) ? (string) $item->ean : null,
+        'lagerplatz'    => $item->lagerplatz ?? null,
         'tax_percents'  => !$taxPercents ? '-' : $taxPercents,
         'item_pic'      => $image
     ];
