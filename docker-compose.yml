@@ -3,35 +3,53 @@ include:
 
 services:
     ospos:
-        image: jekkos/opensourcepos:master
+        image: ospos:local
+        build:
+            context: .
+            target: ospos_local
         restart: always
         depends_on:
-            - mysql
+            mysql:
+                condition: service_healthy
         ports:
-            - "80:80"
+            - "${OSPOS_BIND_ADDRESS:-127.0.0.1}:${OSPOS_PORT:-80}:80"
         networks:
             - app_net
-        command: ["sh", "-c", "php spark env:provision && exec apache2-foreground"]
+        command:
+            - sh
+            - -ec
+            - |
+                if [ ! -f /app/writable/runtime-config/.env ]; then
+                    install -m 0640 /run/ospos.env /app/writable/runtime-config/.env
+                fi
+                ln -sfn /app/writable/runtime-config/.env /app/.env
+                php spark migrate
+                php spark env:provision
+                chgrp www-data /app/writable/runtime-config/.env
+                exec apache2-foreground
         volumes:
-            # .env holds the two runtime-generated secrets (encryption.key +
-            # throttle.key), persisted as a single host file so the same keys
-            # survive container recreation (a named volume is a directory and
-            # forces .env to be a directory, breaking atomicWriteFile's rename).
-            # create_host_path is explicitly false so a missing host file fails
-            # startup instead of being auto-created as a directory (see docs/INSTALL.md).
+            # Seed the persistent configuration once. Mount its directory so
+            # provisioning can replace .env atomically.
             - type: bind
-              source: ./.env
-              target: /app/.env
+              source: ${OSPOS_ENV_FILE:-./.env.example}
+              target: /run/ospos.env
+              read_only: true
               bind:
                   create_host_path: false
+            - runtime-config:/app/writable/runtime-config
             - uploads:/app/public/uploads
             - logs:/app/writable/logs
         environment:
             - CI_ENVIRONMENT=production
-            - ALLOWED_HOSTNAMES=localhost
+            - ALLOWED_HOSTNAMES=${OSPOS_ALLOWED_HOSTNAMES:-localhost}
             - FORCE_HTTPS=false
             - PHP_TIMEZONE=UTC
             - MYSQL_USERNAME=admin
-            - MYSQL_PASSWORD=pointofsale
+            - MYSQL_PASSWORD=${OSPOS_DB_PASSWORD:-pointofsale}
             - MYSQL_DB_NAME=ospos
             - MYSQL_HOST_NAME=mysql
+            - securityenv_envPath=/app/writable/runtime-config/.env
+            - securityenv_lockPath=/app/writable/runtime-config/.env.lock
+
+volumes:
+    runtime-config:

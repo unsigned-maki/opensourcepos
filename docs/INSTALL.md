@@ -74,19 +74,21 @@ Docker runs natively on Mac and Linux. Windows requires WSL2 to be installed. Pl
 > [!NOTE]
 > All commands in this guide must be run from the **repository root** directory, not from `docs/`.
 
-First create a **regular `.env` file** in the project root (a missing one is not
-auto-created as a file — see the compose `create_host_path: false` setting). Copy
-the shipped example:
+From a fresh clone, build and start the containers:
 
-```
-    cp .env.example .env
+```sh
+docker compose up -d --build
 ```
 
-Then start the containers:
+Open http://localhost. Compose builds the app from the checkout, applies database
+migrations, and provisions per-installation keys in a persistent Docker volume.
+Change the initial admin password after signing in.
 
-```
-    docker-compose up
-```
+The default HTTP port is bound to loopback. Set `OSPOS_PORT` to use a different
+local port. To seed a fresh configuration volume from your own file, set
+`OSPOS_ENV_FILE` to its path. Configure `OSPOS_DB_PASSWORD` and
+`OSPOS_DB_ROOT_PASSWORD` before initializing a database that needs custom
+credentials. Keep those values outside version control.
 
 ## Nginx install using Docker
 

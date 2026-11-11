@@ -27,6 +27,27 @@ RUN chown -R root:www-data /app \
     && rm -rf /var/www/html \
     && ln -nsf /app/public /var/www/html
 
+FROM ospos AS ospos_local_build
+
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip \
+    && rm -rf /var/lib/apt/lists/* \
+    && git config --global url."https://github.com/".insteadOf "ssh://git@github.com/"
+
+RUN --mount=type=bind,from=composer:2,source=/usr/bin/composer,target=/usr/local/bin/composer \
+    --mount=type=bind,from=node:22-bookworm-slim,source=/usr/local,target=/opt/node \
+    export PATH="/opt/node/bin:$PATH" COMPOSER_ALLOW_SUPERUSER=1 \
+    && composer install --no-dev --no-interaction --optimize-autoloader \
+    && npm ci \
+    && npm run build
+
+FROM ospos AS ospos_local
+
+COPY --from=ospos_local_build --chown=root:www-data /app/vendor /app/vendor
+COPY --from=ospos_local_build --chown=root:www-data /app/app/Views /app/app/Views
+COPY --from=ospos_local_build --chown=root:www-data /app/public/resources /app/public/resources
+COPY --from=ospos_local_build --chown=root:www-data /app/public/images/menubar /app/public/images/menubar
+COPY --from=ospos_local_build --chown=root:www-data /app/public/license /app/public/license
+
 FROM ospos AS ospos_dev
 
 ARG USERID
