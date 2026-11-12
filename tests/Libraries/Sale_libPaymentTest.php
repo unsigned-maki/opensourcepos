@@ -16,12 +16,14 @@ use CodeIgniter\Config\Factories;
 use CodeIgniter\Test\CIUnitTestCase;
 use Tests\Support\OsposConfigFixtureTrait;
 
-class Sale_libPaymentTest extends CIUnitTestCase
+/**
+ * @internal
+ */
+final class Sale_libPaymentTest extends CIUnitTestCase
 {
     use OsposConfigFixtureTrait;
 
     private Sale_lib $saleLib;
-
     protected int $priorBcscale;
 
     protected function setUp(): void
@@ -47,6 +49,7 @@ class Sale_libPaymentTest extends CIUnitTestCase
 
         // Inject stub models so model() calls in Sale_lib::__construct() skip DB
         $stubMethods = ['__construct'];
+
         foreach ([
             Attribute::class,
             Customer::class,
@@ -93,7 +96,7 @@ class Sale_libPaymentTest extends CIUnitTestCase
                 'cash_refund'     => 0,
                 'cash_adjustment' => CASH_ADJUSTMENT_FALSE,
                 'reference_code'  => null,
-            ]
+            ],
         ];
         $this->saleLib->setPayments($data);
         $this->assertSame($data, $this->saleLib->getPayments());
@@ -196,5 +199,26 @@ class Sale_libPaymentTest extends CIUnitTestCase
         $payments = $this->saleLib->getPayments();
         $this->assertArrayNotHasKey('credit', $payments);
         $this->assertArrayHasKey('debit', $payments);
+    }
+
+    public function testSetCustomTaxPercent_AcceptsZeroAndReset(): void
+    {
+        $this->assertTrue($this->saleLib->setCustomTaxPercent('0'));
+        $this->assertSame('0', $this->saleLib->getCustomTaxPercent());
+        $this->assertTrue($this->saleLib->setCustomTaxPercent('12.3456'));
+        $this->assertSame('12.3456', $this->saleLib->getCustomTaxPercent());
+        $this->assertTrue($this->saleLib->setCustomTaxPercent(''));
+        $this->assertNull($this->saleLib->getCustomTaxPercent());
+    }
+
+    public function testSetCustomTaxPercent_RejectsInvalidRates(): void
+    {
+        $this->saleLib->setCustomTaxPercent('20');
+
+        foreach (['-1', '100.0001', '1e2', 'NaN', '1.23456', '<script>'] as $percent) {
+            $this->assertFalse($this->saleLib->setCustomTaxPercent($percent));
+            $this->assertSame('20', $this->saleLib->getCustomTaxPercent());
+        }
+        $this->saleLib->setCustomTaxPercent(null);
     }
 }
