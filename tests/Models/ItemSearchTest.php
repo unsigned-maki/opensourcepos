@@ -73,6 +73,20 @@ class ItemSearchTest extends CIUnitTestCase
         $this->assertEquals($matchingName, $results[0]->name);
     }
 
+    public function testSearch_AcceptsPartialDescriptionMatches(): void
+    {
+        $term = 'DescriptionOnly' . uniqid();
+        $this->createSearchableItem(['description' => "Before $term after"]);
+        $this->createSearchableItem(['description' => 'Unrelated description']);
+        $filters = $this->defaultSearchFilters();
+
+        $results = $this->item->search($term, $filters)->getResult();
+
+        $this->assertCount(1, $results);
+        $this->assertEquals("Before $term after", $results[0]->description);
+        $this->assertEquals(1, $this->item->get_found_rows($term, $filters));
+    }
+
     public function testGetFoundRowsMatchesActualCount(): void
     {
         $sharedCategory = 'Shared Category ' . uniqid();
