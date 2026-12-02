@@ -417,6 +417,7 @@ class Item extends Model
                 $idBuilder->orLike('item_number', $search);
                 $idBuilder->orLike('items.ean', $search);
                 $idBuilder->orLike('items.lagerplatz', $search);
+                $idBuilder->orLike('items.description', $search);
                 $idBuilder->orLike('items.item_id', $search);
                 $idBuilder->orLike('company_name', $search);
                 $idBuilder->orLike('items.category', $search);
