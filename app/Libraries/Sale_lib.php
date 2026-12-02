@@ -1314,20 +1314,21 @@ class Sale_lib
      * @param string $receipt_sale_id
      * @return void
      */
-    public function return_entire_sale(string $receipt_sale_id): void
+    public function return_entire_sale(string $receiptSaleId): void
     {
         // POS #
-        $pieces = explode(' ', $receipt_sale_id);
-        $sale_id = $pieces[1];
+        $pieces = explode(' ', $receiptSaleId);
+        $saleId = $pieces[1];
 
+        $this->setCustomTaxPercent($this->sale->getCustomTaxPercent($saleId));
         $this->empty_cart();
         $this->remove_customer();
 
-        foreach ($this->sale->get_sale_items_ordered($sale_id)->getResult() as $row) {
+        foreach ($this->sale->get_sale_items_ordered($saleId)->getResult() as $row) {
             $this->add_item($row->item_id, $row->item_location, -$row->quantity_purchased, $row->discount, $row->discount_type, PRICE_MODE_STANDARD, null, null, $row->item_unit_price, $row->description, $row->serialnumber, null, true);
         }
 
-        $this->set_customer($this->sale->get_customer($sale_id)->person_id);
+        $this->set_customer($this->sale->get_customer($saleId)->person_id);
     }
 
     /**
@@ -1363,30 +1364,31 @@ class Sale_lib
      * @param int $sale_id
      * @return void
      */
-    public function copy_entire_sale(int $sale_id): void
+    public function copy_entire_sale(int $saleId): void
     {
+        $this->setCustomTaxPercent($this->sale->getCustomTaxPercent($saleId));
         $this->empty_cart();
         $this->remove_customer();
 
-        foreach ($this->sale->get_sale_items_ordered($sale_id)->getResult() as $row) {
-            $this->add_item($row->item_id, $row->item_location, $row->quantity_purchased, $row->discount, $row->discount_type, PRICE_MODE_STANDARD, null, null, $row->item_unit_price, $row->description, $row->serialnumber, $sale_id, true, $row->print_option);
+        foreach ($this->sale->get_sale_items_ordered($saleId)->getResult() as $row) {
+            $this->add_item($row->item_id, $row->item_location, $row->quantity_purchased, $row->discount, $row->discount_type, PRICE_MODE_STANDARD, null, null, $row->item_unit_price, $row->description, $row->serialnumber, $saleId, true, $row->print_option);
         }
 
         $this->session->set('cash_mode', CASH_MODE_FALSE);
 
         // Establish cash_mode for this sale by inspecting the payments
         if ($this->session->get('cash_rounding')) {
-            $cash_types_only = true;
-            foreach ($this->sale->getSalePayments($sale_id)->getResult() as $row) {
+            $cashTypesOnly = true;
+            foreach ($this->sale->getSalePayments($saleId)->getResult() as $row) {
                 if ($row->payment_type != lang('Sales.cash') && $row->payment_type != lang('Sales.cash_adjustment')) {
-                    $cash_types_only = false;
+                    $cashTypesOnly = false;
                 }
             }
             // TODO: Consider converting to ternary notation.
-            //$cash_types_only
+            //$cashTypesOnly
             // ? $this->session->set('cash_mode', CASH_MODE_TRUE)
             // : $this->session->set('cash_mode', CASH_MODE_FALSE);
-            if ($cash_types_only) {
+            if ($cashTypesOnly) {
                 $this->session->set('cash_mode', CASH_MODE_TRUE);
             } else {
                 $this->session->set('cash_mode', CASH_MODE_FALSE);
@@ -1394,18 +1396,18 @@ class Sale_lib
         }
 
         // Now load payments
-        foreach ($this->sale->getSalePayments($sale_id)->getResult() as $row) {
+        foreach ($this->sale->getSalePayments($saleId)->getResult() as $row) {
             $this->addPayment($row->payment_type, $row->payment_amount, $row->reference_code ?? null, $row->cash_adjustment);
         }
 
-        $this->set_customer($this->sale->get_customer($sale_id)->person_id);
-        $this->set_employee($this->sale->get_employee($sale_id)->person_id);
-        $this->set_quote_number($this->sale->get_quote_number($sale_id));
-        $this->set_work_order_number($this->sale->get_work_order_number($sale_id));
-        $this->set_sale_type($this->sale->get_sale_type($sale_id));
-        $this->set_comment($this->sale->get_comment($sale_id));
-        $this->set_dinner_table($this->sale->get_dinner_table($sale_id));
-        $this->session->set('sale_id', $sale_id);
+        $this->set_customer($this->sale->get_customer($saleId)->person_id);
+        $this->set_employee($this->sale->get_employee($saleId)->person_id);
+        $this->set_quote_number($this->sale->get_quote_number($saleId));
+        $this->set_work_order_number($this->sale->get_work_order_number($saleId));
+        $this->set_sale_type($this->sale->get_sale_type($saleId));
+        $this->set_comment($this->sale->get_comment($saleId));
+        $this->set_dinner_table($this->sale->get_dinner_table($saleId));
+        $this->session->set('sale_id', $saleId);
     }
 
     /**
@@ -1416,11 +1418,29 @@ class Sale_lib
         return $this->session->get('sale_id');
     }
 
-    /**
-     * @return void
-     */
+    public function getCustomTaxPercent(): ?string
+    {
+        return $this->session->get('custom_tax_percent');
+    }
+
+    public function setCustomTaxPercent(?string $percent): bool
+    {
+        if ($percent === null || $percent === '') {
+            $this->session->remove('custom_tax_percent');
+
+            return true;
+        }
+        if (! preg_match('/^\d{1,3}(?:\.\d{1,4})?$/D', $percent) || bccomp($percent, '100', 4) > 0) {
+            return false;
+        }
+        $this->session->set('custom_tax_percent', $percent);
+
+        return true;
+    }
+
     public function clear_all(): void
     {
+        $this->setCustomTaxPercent(null);
         $this->session->set('sale_id', -1);    // TODO: Replace -1 with constant
         $this->clear_mode();
         $this->clear_table();
@@ -1540,18 +1560,19 @@ class Sale_lib
      * @param bool $include_discount
      * @return string
      */
-    public function get_item_total_tax_exclusive(int $item_id, string $quantity, string $price, string $discount, int $discountType, bool $include_discount = false): string
+    public function get_item_total_tax_exclusive(int $itemId, string $quantity, string $price, string $discount, int $discountType, bool $includeDiscount = false): string
     {
-        $tax_info = $this->item_taxes->get_info($item_id);
-        $item_total = $this->get_item_total($quantity, $price, $discount, $discountType, $include_discount);
+        $customTaxPercent = $this->getCustomTaxPercent();
+        $taxInfo = $customTaxPercent === null ? $this->item_taxes->get_info($itemId) : [['percent' => $customTaxPercent]];
+        $itemTotal = $this->get_item_total($quantity, $price, $discount, $discountType, $includeDiscount);
 
         // Only additive tax here
-        foreach ($tax_info as $tax) {
-            $tax_percentage = $tax['percent'];
-            $item_total = bcsub($item_total, $this->get_item_tax($quantity, $price, $discount, $discountType, $tax_percentage));
+        foreach ($taxInfo as $tax) {
+            $taxPercentage = $tax['percent'];
+            $itemTotal = bcsub($itemTotal, $this->get_item_tax($quantity, $price, $discount, $discountType, $taxPercentage));
         }
 
-        return $item_total;
+        return $itemTotal;
     }
 
     // TODO: This function doesn't seem to be called anywhere in the code.

@@ -85,6 +85,7 @@ class Tax_lib
      */
     public function get_taxes(array &$cart, int $saleId = -1): array    // TODO: Replace -1 with constant.
     {
+        $customTaxPercent = $saleId === -1 ? $this->sale_lib->getCustomTaxPercent() : $this->sale->getCustomTaxPercent($saleId);
         $registerMode = $this->sale_lib->get_mode();
         $taxDecimals = tax_decimals();
         $customerId = $this->sale_lib->get_customer();
@@ -97,10 +98,12 @@ class Tax_lib
             foreach ($cart as $line => $item) {
                 $taxed = false;
 
-                if (!$this->config['use_destination_based_tax']) {
+                if ($customTaxPercent !== null || !$this->config['use_destination_based_tax']) {
                     // Start of current Base System tax calculations
 
-                    if ($saleId == -1) {    // TODO: Replace -1 with constant. Also, replace with ternary notation.
+                    if ($customTaxPercent !== null) {
+                        $taxInfo = [['name' => lang('Sales.custom_tax'), 'percent' => $customTaxPercent]];
+                    } elseif ($saleId == -1) {    // TODO: Replace -1 with constant. Also, replace with ternary notation.
                         $taxInfo = $this->itemTaxes->get_info($item['item_id']);
                     } else {
                         $taxInfo = $this->sale->get_sales_item_taxes($saleId, $item['item_id']);

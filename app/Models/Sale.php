@@ -37,9 +37,11 @@ class Sale extends Model
         helper('text');
     }
 
-    /**
-     * Get sale info
-     */
+    public function getCustomTaxPercent(int $saleId): ?string
+    {
+        return $this->db->table('sales')->select('custom_tax_percent')->where('sale_id', $saleId)->get()->getRow()->custom_tax_percent ?? null;
+    }
+
     public function getInfo(int $saleId): ResultInterface
     {
         $config = config(OSPOS::class)->settings;
@@ -530,7 +532,8 @@ class Sale extends Model
         int     $saleType,
         ?array  $payments,
         ?int    $dinnerTableId,
-        ?array  &$salesTaxes
+        ?array  &$salesTaxes,
+        ?string $customTaxPercent = null
     ): int {    // TODO: this method returns the sale_id but the override is expecting it to return a bool. The signature needs to be reworked.  Generally when there are more than 3 maybe 4 parameters, there's a good chance that an object needs to be passed rather than so many params.
         $config = config(OSPOS::class)->settings;
         $attribute = model(Attribute::class);
@@ -545,6 +548,7 @@ class Sale extends Model
         }
 
         $salesData = [
+            'custom_tax_percent' => $customTaxPercent,
             'sale_time'         => date('Y-m-d H:i:s'),
             'customer_id'       => $customer->exists($customerId) ? $customerId : null,
             'employee_id'       => $employeeId,

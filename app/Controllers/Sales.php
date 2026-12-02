@@ -332,6 +332,16 @@ class Sales extends Secure_Controller
      * @return ResponseInterface
      * @noinspection PhpUnused
      */
+    public function postSetCustomTax(): ResponseInterface|string
+    {
+        $percent = $this->request->getPost('custom_tax_percent');
+        if (! is_string($percent) || ! $this->sale_lib->setCustomTaxPercent(trim($percent))) {
+            return $this->reload(['error' => lang('Sales.custom_tax_invalid')]);
+        }
+
+        return $this->reload();
+    }
+
     public function postSetComment(): ResponseInterface
     {
         $this->sale_lib->set_comment($this->request->getPost('comment', FILTER_SANITIZE_FULL_SPECIAL_CHARS));
@@ -804,6 +814,7 @@ class Sales extends Secure_Controller
         }
         $taxDetails = $this->tax_lib->get_taxes($data['cart']);    // TODO: Duplicated code
         $data['taxes'] = $taxDetails[0];
+        $data['customTaxPercent'] = $this->sale_lib->getCustomTaxPercent();
         $data['discount'] = $this->sale_lib->get_discount();
         $data['payments'] = $this->sale_lib->getPayments();
 
@@ -893,7 +904,7 @@ class Sales extends Secure_Controller
                 $invoiceView = $invoiceType;
 
                 // Save the data to the sales table
-                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails);
+                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails, $this->sale_lib->getCustomTaxPercent());
                 $data['sale_id'] = 'POS ' . $data['sale_id_num'];
 
                 // Resort and filter cart lines for printing
@@ -937,7 +948,7 @@ class Sales extends Secure_Controller
                 $data['sale_status'] = SUSPENDED;
                 $saleType = SALE_TYPE_WORK_ORDER;
 
-                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails);
+                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails, $this->sale_lib->getCustomTaxPercent());
 
                 if ($data['sale_id_num'] === INSUFFICIENT_GIFTCARD_BALANCE) {
                     $data['error_message'] = lang('Sales.insufficient_giftcard_balance');
@@ -977,7 +988,7 @@ class Sales extends Secure_Controller
                 $data['sale_status'] = SUSPENDED;
                 $saleType = SALE_TYPE_QUOTE;
 
-                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails);
+                $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails, $this->sale_lib->getCustomTaxPercent());
 
                 if ($data['sale_id_num'] === INSUFFICIENT_GIFTCARD_BALANCE) {
                     $data['error_message'] = lang('Sales.insufficient_giftcard_balance');
@@ -1007,7 +1018,7 @@ class Sales extends Secure_Controller
                 $saleType = SALE_TYPE_POS;
             }
 
-            $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails);
+            $data['sale_id_num'] = $this->sale->save_value($saleId, $data['sale_status'], $data['cart'], $customerId, $employeeId, $data['comments'], $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $data['payments'], $data['dinner_table'], $taxDetails, $this->sale_lib->getCustomTaxPercent());
 
             $data['sale_id'] = 'POS ' . $data['sale_id_num'];
 
@@ -1222,6 +1233,7 @@ class Sales extends Secure_Controller
 
         $tax_details = $this->tax_lib->get_taxes($data['cart'], $saleId);
         $data['taxes'] = $this->sale->get_sales_taxes($saleId);
+        $data['customTaxPercent'] = $this->sale_lib->getCustomTaxPercent();
         $data['discount'] = $this->sale_lib->get_discount();
         $data['transaction_time'] = to_datetime(strtotime($sale_info['sale_time']));
         $data['transaction_date'] = to_date(strtotime($sale_info['sale_time']));
@@ -1360,6 +1372,7 @@ class Sales extends Secure_Controller
         $data['tax_exclusive_subtotal'] = $this->sale_lib->get_subtotal(true, true);
         $tax_details = $this->tax_lib->get_taxes($data['cart']);    // TODO: Duplicated code.
         $data['taxes'] = $tax_details[0];
+        $data['customTaxPercent'] = $this->sale_lib->getCustomTaxPercent();
         $data['discount'] = $this->sale_lib->get_discount();
         $data['payments'] = $this->sale_lib->getPayments();
 
@@ -1793,27 +1806,27 @@ class Sales extends Secure_Controller
     public function postSuspend(): ResponseInterface|string
     {
         $saleId = $this->sale_lib->get_sale_id();
-        $dinner_table = $this->sale_lib->get_dinner_table();
+        $dinnerTable = $this->sale_lib->get_dinner_table();
         $cart = $this->sale_lib->get_cart();
         $payments = $this->sale_lib->getPayments();
         $employeeId = $this->employee->get_logged_in_employee_info()->person_id;
-        $customer_id = $this->sale_lib->get_customer();
-        $invoice_number = $this->sale_lib->get_invoice_number();
-        $work_order_number = $this->sale_lib->get_work_order_number();
-        $quote_number = $this->sale_lib->get_quote_number();
-        $sale_type = $this->sale_lib->getSaleType();
+        $customerId = $this->sale_lib->get_customer();
+        $invoiceNumber = $this->sale_lib->get_invoice_number();
+        $workOrderNumber = $this->sale_lib->get_work_order_number();
+        $quoteNumber = $this->sale_lib->get_quote_number();
+        $saleType = $this->sale_lib->getSaleType();
 
-        if ($sale_type == '') {
-            $sale_type = SALE_TYPE_POS;
+        if ($saleType == '') {
+            $saleType = SALE_TYPE_POS;
         }
 
         $comment = $this->sale_lib->get_comment();
-        $sale_status = SUSPENDED;
+        $saleStatus = SUSPENDED;
 
         $data = [];
-        $sales_taxes = [[], []];
+        $salesTaxes = $this->tax_lib->get_taxes($cart);
 
-        $saleIdNum = $this->sale->save_value($saleId, $sale_status, $cart, $customer_id, $employeeId, $comment, $invoice_number, $work_order_number, $quote_number, $sale_type, $payments, $dinner_table, $sales_taxes);
+        $saleIdNum = $this->sale->save_value($saleId, $saleStatus, $cart, $customerId, $employeeId, $comment, $invoiceNumber, $workOrderNumber, $quoteNumber, $saleType, $payments, $dinnerTable, $salesTaxes, $this->sale_lib->getCustomTaxPercent());
 
         if ($saleIdNum === INSUFFICIENT_GIFTCARD_BALANCE) {
             $data['error'] = lang('Sales.insufficient_giftcard_balance');

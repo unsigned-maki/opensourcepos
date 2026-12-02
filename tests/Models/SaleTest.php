@@ -3,6 +3,9 @@
 namespace Tests\Models;
 
 use App\Models\Sale;
+use App\Libraries\Sale_lib;
+use App\Libraries\Tax_lib;
+use Config\OSPOS;
 use CodeIgniter\Test\CIUnitTestCase;
 use CodeIgniter\Test\DatabaseTestTrait;
 use Tests\Support\DatabaseBootstrapTrait;
@@ -560,5 +563,27 @@ class SaleTest extends CIUnitTestCase
 
         $this->assertSame(INSUFFICIENT_GIFTCARD_BALANCE, $result);
         $this->assertSame($salesCountBefore, $this->countSalesRows());
+    }
+    public function testSaveValue_PreservesCustomTaxForInvoiceAndReopening(): void
+    {
+        config(OSPOS::class)->update_settings();
+        $saleLib = new Sale_lib();
+        $saleLib->clear_all();
+        $saleLib->setCustomTaxPercent('10');
+        $employeeId = $this->createEmployee();
+        $itemId = $this->createTestItem(HAS_NO_STOCK);
+        $items = $this->buildCartLine($itemId, 1, 60.00);
+        $taxLib = new Tax_lib();
+        $salesTaxes = $taxLib->get_taxes($items);
+        $saleModel = model(Sale::class);
+        $saleStatus = SUSPENDED;
+        $saleId = $saleModel->save_value(NEW_ENTRY, $saleStatus, $items, NEW_ENTRY, $employeeId, '', null, null, null, SALE_TYPE_POS, [], null, $salesTaxes, '10');
+        $this->assertGreaterThan(0, $saleId);
+        $saleLib->clear_all();
+        $this->assertSame('10.0000', $saleModel->getCustomTaxPercent($saleId));
+        $taxes = $saleModel->get_sales_taxes($saleId);
+        $this->assertCount(1, $taxes);
+        $this->assertEquals(6, array_values($taxes)[0]['sale_tax_amount']);
+        $this->assertEquals(10, array_values($taxes)[0]['tax_rate']);
     }
 }
