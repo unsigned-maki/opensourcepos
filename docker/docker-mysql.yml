@@ -15,6 +15,11 @@ services:
         image: ${OSPOS_DB_IMAGE:-mariadb:10.5}
         container_name: mysql
         restart: always
+        healthcheck:
+          test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+          interval: 5s
+          timeout: 3s
+          retries: 20
         expose:
           - "3306"
         networks:
@@ -22,7 +27,7 @@ services:
         volumes:
           - mysql:/var/lib/mysql:rw
         environment:
-          - MYSQL_ROOT_PASSWORD=pointofsale
+          - MYSQL_ROOT_PASSWORD=${OSPOS_DB_ROOT_PASSWORD:-pointofsale}
           - MYSQL_DATABASE=ospos
           - MYSQL_USER=admin
-          - MYSQL_PASSWORD=pointofsale
+          - MYSQL_PASSWORD=${OSPOS_DB_PASSWORD:-pointofsale}

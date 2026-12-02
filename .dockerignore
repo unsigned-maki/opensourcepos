@@ -34,12 +34,13 @@ git-svn-diff.py
 !LICENSE
 branding/
 
-# Build configs (not needed at runtime)
-package.json
-package-lock.json
-gulpfile.js
+# Local environment
 .env
 .env.*
+**/.env
+**/.env.*
+**/auth.json
+docker/data/
 .dockerignore
 
 # Temporary and backup files

@@ -74,20 +74,21 @@ Docker runs natively on Mac and Linux. Windows requires WSL2 to be installed. Pl
 > [!NOTE]
 > All commands in this guide must be run from the **repository root** directory, not from `docs/`.
 
-First create a **regular `.env` file** in the project root (a missing one is not
-auto-created as a file — see the compose `create_host_path: false` setting). Copy
-the shipped example **only if `.env` does not already exist**, so a re-run never
-overwrites keys that `env:provision` has already written:
+From a fresh clone, build and start the containers:
 
-```
-    [ -f .env ] || cp .env.example .env
+```sh
+docker compose up -d --build
 ```
 
-Then start the containers:
+Open http://localhost. Compose builds the app from the checkout, applies database
+migrations, and provisions per-installation keys in a persistent Docker volume.
+Change the initial admin password after signing in.
 
-```
-    docker-compose up
-```
+The default HTTP port is bound to loopback. Set `OSPOS_PORT` to use a different
+local port. To seed a fresh configuration volume from your own file, set
+`OSPOS_ENV_FILE` to its path. Configure `OSPOS_DB_PASSWORD` and
+`OSPOS_DB_ROOT_PASSWORD` before initializing a database that needs custom
+credentials. Keep those values outside version control.
 
 ### Throttle and encryption keys
 
@@ -104,7 +105,7 @@ The value in the `.env` file is always used first. `ENCRYPTION_KEY` and `THROTTL
 
 #### Recommended — supply the keys via the environment
 
-This is the most robust option: the application never has to write to `.env`, so it works on every platform (including the single-file bind mount in the bundled `docker-compose.yml`) and you control the value across container recreation.
+This is the most robust option: the application never has to write to `.env`, so it works on every platform (including custom deployments with a single-file bind mount) and you control the value across container recreation.
 
 1. For a **fresh install**, generate two strong, unique 256-bit keys (64 hex characters each) on the host:
 
@@ -132,35 +133,10 @@ With both set, `env:provision` skips generating and writing both keys, so no `.e
 
 #### Alternative — let the application generate them into `.env`
 
-The simplest path for a quick local start. The bundled `docker-compose.yml` bind-mounts a single host file `./.env` to `/app/.env`:
-
-```yaml
-volumes:
-    - type: bind
-      source: ./.env
-      target: /app/.env
-      bind:
-          create_host_path: false
-```
-
-`create_host_path: false` means a missing host file fails startup instead of being auto-created as a directory (a directory would break the app's atomic `.env` write).
-
-1. Create the host `.env` file from the example **only if it does not already exist** (re-running a plain copy would overwrite the keys `env:provision` has already written):
-
-   ```bash
-   [ -f .env ] || cp .env.example .env
-   ```
-
-2. Start the stack:
-
-   ```bash
-   docker-compose up
-   ```
-
-On start the service runs `php spark env:provision` before Apache, which generates both keys (32 random bytes each) and persists them into that `.env` file. Because the keys live in the host file, they survive container recreation and image upgrades.
-
-> [!WARNING]
-> `env:provision` persists keys by writing a temp file in the `.env`'s directory and then `rename()`-ing it over `.env`. On Linux, `rename()` **cannot replace a mount point**, and a single-file bind mount (like the one above) makes `.env` a mount point — so this write can fail, `env:provision` exits non-zero, and Apache never starts (the `&&` in the compose `command`). The throttle key is re-written on **every** start, not just the first, so the failure recurs. Use this option only when `.env` is a regular file in an atomically-replaceable location (a directory-backed mount or the container's own filesystem); otherwise use the recommended environment approach above.
+The bundled Compose configuration seeds a persistent runtime configuration volume
+from `OSPOS_ENV_FILE` (or `.env.example`) on first start. It links `/app/.env` to
+that volume, allowing `env:provision` to replace the file atomically. Generated
+keys survive container recreation. Preserve and back up this volume when upgrading.
 
 #### Key-change and backup caveats
 

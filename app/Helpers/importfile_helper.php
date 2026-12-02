@@ -3,7 +3,7 @@
 function generateImportItemsCsv(array $stockLocations, array $attributes): string
 {
     $csvHeaders = pack('CCC', 0xef, 0xbb, 0xbf);    // Encode the Byte-Order Mark (BOM) so that UTF-8 File headers display properly in Microsoft Excel
-    $csvHeaders .= 'Id,Barcode,"Item Name",Category,"Supplier ID","Cost Price","Unit Price","Tax 1 Name","Tax 1 Percent","Tax 2 Name","Tax 2 Percent","Reorder Level",Description,"Allow Alt Description","Item has Serial Number",Image,HSN';
+    $csvHeaders .= 'Id,Barcode,"Item Name",Category,"Supplier ID","Cost Price","Unit Price","Tax 1 Name","Tax 1 Percent","Tax 2 Name","Tax 2 Percent","Reorder Level",Description,"Allow Alt Description","Item has Serial Number",Image,HSN,EAN,Lagerplatz';
     $csvHeaders .= generateStockLocationHeaders($stockLocations);
     $csvHeaders .= generateAttributeHeaders($attributes);
 
@@ -118,5 +118,5 @@ function csvImportHasRequiredItemHeaders(array $csvRows, array $stockLocations, 
 
     $presentHeaders = array_keys(reset($csvRows));
 
-    return empty(array_diff($requiredHeaders, $presentHeaders));
+    return empty(array_diff($requiredHeaders, $presentHeaders, ['EAN', 'Lagerplatz']));
 }
