@@ -223,6 +223,8 @@ if (isset($error_message)) {
 
     <h1><?= lang('Sales.invoice') ?> <?= esc($invoice_number) ?></h1>
 
+    <?= view('sales/invoice_greeting') ?>
+
     <table class="invoice-items">
         <thead>
         <tr>
