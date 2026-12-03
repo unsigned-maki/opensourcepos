@@ -299,6 +299,7 @@ foreach ($cart as $item) {
             <td class="invoice-number-cell" id="total"><?= to_currency($total) ?></td>
         </tr>
 
+        <?php if (!in_array(lang('Sales.amazon'), array_column($payments, 'payment_type'), true)): ?>
         <?php
 $onlySaleCheck         = false;
 $showGiftcardRemainder = false;
@@ -327,6 +328,7 @@ foreach ($payments as $payment) {
                 <td class="invoice-number-cell" id="change"><?= to_currency($amount_change) ?></td>
             </tr>
         <?php } ?>
+        <?php endif; ?>
 
         </tbody>
     </table>

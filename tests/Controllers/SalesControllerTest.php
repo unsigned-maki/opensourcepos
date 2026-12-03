@@ -452,6 +452,8 @@ class SalesControllerTest extends CIUnitTestCase
         $response->assertStatus(200);
         $response->assertSee($referenceCode);
         $response->assertSee('invoice-payment-references');
+        $response->assertSee(lang('Sales.total'));
+        $response->assertDontSee(lang('Sales.change_due'));
 
         $payment = Database::connect()->table('sales_payments')
             ->where('payment_type', lang('Sales.amazon'))

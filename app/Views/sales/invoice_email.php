@@ -136,6 +136,7 @@
                     <td id="total" class="total-value"><?= to_currency($total) ?></td>
                 </tr>
 
+                <?php if (!in_array(lang('Sales.amazon'), array_column($payments, 'payment_type'), true)): ?>
                 <?php
                 $only_sale_check = false;
                 $show_giftcard_remainder = false;
@@ -167,6 +168,7 @@
                         <td class="total-value"><?= to_currency($amount_change) ?></td>
                     </tr>
                 <?php } ?>
+                <?php endif; ?>
             </table>
 
             <div id="terms">
