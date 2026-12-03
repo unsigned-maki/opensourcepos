@@ -75,6 +75,8 @@
                 </tr>
             </table>
 
+            <?= view('sales/invoice_greeting') ?>
+
             <table id="items">
                 <tr>
                     <th><?= lang('Sales.item_number') ?></th>
