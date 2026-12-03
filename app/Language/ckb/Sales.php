@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'جۆر',
     'payments'                          => '',
     'payments_total'                    => 'کۆی پارەدانەکان',
+    'position'                          => '',
     'price'                             => 'نرخ',
     'print_after_sale'                  => 'چاپکردن دوای فرۆشتن',
     'quantity'                          => 'بڕ',

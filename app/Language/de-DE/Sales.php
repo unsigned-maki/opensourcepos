@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Typ',
     'payments'                          => '',
     'payments_total'                    => 'Zahlung Total',
+    'position'                          => '',
     'price'                             => 'Preis',
     'print_after_sale'                  => 'Drucke Bon nach Verkauf',
     'quantity'                          => 'Menge',

@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Тип',
     'payments'                          => '',
     'payments_total'                    => 'Суми платежів',
+    'position'                          => '',
     'price'                             => 'Ціна',
     'print_after_sale'                  => 'Роздрукувати після продажу',
     'quantity'                          => 'Кількість',

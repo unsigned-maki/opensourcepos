@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Tip',
     'payments'                          => '',
     'payments_total'                    => 'Total Plati',
+    'position'                          => '',
     'price'                             => 'Pret',
     'print_after_sale'                  => 'Tipareste dupa Vanzare',
     'quantity'                          => 'Cantitate',

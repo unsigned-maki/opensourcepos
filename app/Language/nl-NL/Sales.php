@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Soort',
     'payments'                          => '',
     'payments_total'                    => 'Betalingstotaal',
+    'position'                          => '',
     'price'                             => 'Prijs',
     'print_after_sale'                  => 'Afdrukken na verkoop',
     'quantity'                          => 'Hoeveelheid',

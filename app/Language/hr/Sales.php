@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Tip',
     'payments'                          => '',
     'payments_total'                    => 'Ukupno plaćeno',
+    'position'                          => '',
     'price'                             => 'Cijena',
     'print_after_sale'                  => 'Štampaj poslije prodaje',
     'quantity'                          => 'Količina',

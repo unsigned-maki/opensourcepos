@@ -3,7 +3,6 @@
  * @var string $sale_id_num
  * @var bool $print_after_sale
  * @var string $customer_info
- * @var string $company_info
  * @var string $invoice_number
  * @var string $transaction_date
  * @var float $total
@@ -24,7 +23,8 @@
 
 <?php
 if (isset($error_message)) {
-    echo '<div class="alert alert-dismissible alert-danger">' . $error_message . '</div>';
+    echo '<div class="alert alert-dismissible alert-danger">' . esc($error_message) . '</div>';
+
     exit;
 }
 ?>
@@ -61,7 +61,7 @@ if (isset($error_message)) {
     </a>
     <?php
     /* This line will allow to print and go back to sales automatically.
-     * echo anchor('sales', '<span class="glyphicon glyphicon-print">&nbsp;</span>' . lang('Common.print'), ['class' => 'btn btn-info btn-sm', 'id' => 'show_print_button', 'onclick' => 'window.print();'));
+     * echo anchor("sales", '<span class="glyphicon glyphicon-print">&nbsp;</span>' . lang('Common.print'), ['class' => 'btn btn-info btn-sm', 'id' => 'show_print_button', 'onclick' => 'window.print();'));
      */
 ?>
     <?php if (isset($customer_email) && !empty($customer_email)): ?>
@@ -73,51 +73,164 @@ if (isset($error_message)) {
     <?= anchor("sales/manage", '<span class="glyphicon glyphicon-list-alt">&nbsp;</span>' . lang('Sales.takings'), ['class' => 'btn btn-info btn-sm', 'id' => 'show_takings_button']) ?>
 </div>
 
-<div id="page-wrap">
-    <div id="header"><?= lang('Sales.invoice') ?></div>
-    <div id="block1">
-        <div id="customer-title">
-            <?php if (isset($customer)) { ?>
-                <div id="customer"><?= nl2br(esc($customer_info)) ?></div>
-            <?php } ?>
-        </div>
+<style>
+    .sales-invoice {
+        box-sizing: border-box;
+        max-width: 210mm;
+        min-height: 270mm;
+        margin: 0 auto;
+        padding: 14mm 18mm 8mm;
+        display: flex;
+        flex-direction: column;
+        color: #171717;
+        font-size: 10pt;
+        line-height: 1.4;
+    }
 
-        <div id="logo">
-            <?php if ($config['company_logo'] != '') { ?>
-                <img id="image" src="<?= base_url('uploads/' . esc($config['company_logo'], 'url')) ?>" alt="company_logo">
-            <?php } ?>
-            <div>&nbsp;</div>
-            <?php if ($config['receipt_show_company_name']) { ?>
-                <div id="company_name"><?= esc($config['company']) ?></div>
-            <?php } ?>
-        </div>
+    .sales-invoice .invoice-brand {
+        min-height: 23mm;
+        text-align: right;
+    }
+
+    .sales-invoice .invoice-brand img {
+        max-width: 40mm;
+        max-height: 18mm;
+    }
+
+    .sales-invoice .invoice-addresses {
+        display: flex;
+        justify-content: space-between;
+        gap: 8mm;
+        margin: 7mm 0 12mm;
+    }
+
+    .sales-invoice .invoice-meta {
+        align-self: flex-start;
+        width: auto;
+    }
+
+    .sales-invoice th {
+        text-align: left;
+    }
+
+    .sales-invoice .invoice-meta td {
+        padding-left: 4mm;
+    }
+
+    .sales-invoice h1 {
+        margin: 0 0 6mm;
+        font-size: 14pt;
+        font-weight: bold;
+    }
+
+    .sales-invoice .invoice-items {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .sales-invoice .invoice-items th,
+    .sales-invoice .invoice-items td {
+        padding: 1mm;
+        vertical-align: top;
+    }
+
+    .sales-invoice .invoice-items thead,
+    .sales-invoice .invoice-subtotal,
+    .sales-invoice .invoice-total {
+        background: #eaeaea;
+    }
+
+    .sales-invoice .item-name,
+    .sales-invoice .invoice-total {
+        font-weight: bold;
+    }
+
+    .sales-invoice .invoice-number-cell {
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    .sales-invoice .invoice-subtotal td {
+        border-top: 1px solid #ccc;
+    }
+
+    .sales-invoice .invoice-notes {
+        margin-top: 6mm;
+        overflow-wrap: anywhere;
+    }
+
+    .sales-invoice .invoice-footer {
+        margin-top: auto;
+        padding-top: 10mm;
+        font-size: 8pt;
+    }
+
+    .sales-invoice .invoice-barcode {
+        text-align: right;
+        margin-bottom: 4mm;
+    }
+
+    .sales-invoice .invoice-company-details {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5mm;
+        overflow-wrap: anywhere;
+    }
+
+    @media print {
+        @page {
+            size: A4;
+        }
+
+        .sales-invoice {
+            min-height: 250mm;
+            padding: 5mm 8mm;
+            print-color-adjust: exact;
+        }
+
+        .sales-invoice tr,
+        .sales-invoice .invoice-addresses,
+        .sales-invoice .invoice-footer {
+            break-inside: avoid;
+        }
+    }
+</style>
+
+<main class="sales-invoice">
+    <div class="invoice-brand">
+        <?php if ($config['company_logo'] !== '') { ?>
+            <img src="<?= esc(base_url('uploads/' . rawurlencode($config['company_logo'])), 'attr') ?>" alt="">
+        <?php } ?>
     </div>
 
-    <div id="block2">
-        <div id="company-title"><?= nl2br(esc($company_info)) ?></div>
-        <table id="meta">
+    <div class="invoice-addresses">
+        <div>
+            <?php if (isset($customer)) { ?>
+                <?= nl2br(esc($customer_info)) ?>
+            <?php } ?>
+        </div>
+        <table class="invoice-meta">
             <tr>
-                <td class="meta-head"><?= lang('Sales.invoice_number') ?> </td>
+                <th scope="row"><?= lang('Sales.invoice_number') ?></th>
                 <td><?= esc($invoice_number) ?></td>
             </tr>
             <tr>
-                <td class="meta-head"><?= lang('Common.date') ?></td>
+                <th scope="row"><?= lang('Common.date') ?></th>
                 <td><?= esc($transaction_date) ?></td>
-            </tr>
-            <tr>
-                <td class="meta-head"><?= lang('Sales.invoice_total') ?></td>
-                <td><?= to_currency($total) ?></td>
             </tr>
         </table>
     </div>
 
-    <table id="items">
+    <h1><?= lang('Sales.invoice') ?> <?= esc($invoice_number) ?></h1>
+
+    <table class="invoice-items">
+        <thead>
         <tr>
-            <th><?= lang('Sales.item_number') ?></th>
+            <th><?= lang('Sales.position') ?></th>
             <?php
-        $invoice_columns = 6;
+        $invoiceColumns = 6;
 if ($include_hsn) {
-    $invoice_columns += 1;
+    $invoiceColumns++;
     ?>
                 <th><?= lang('Sales.hsn') ?></th>
             <?php } ?>
@@ -127,113 +240,131 @@ if ($include_hsn) {
             <th><?= lang('Sales.discount') ?></th>
             <?php
     if ($discount > 0) {
-        $invoice_columns += 1;
+        $invoiceColumns++;
         ?>
                 <th><?= lang('Sales.customer_discount') ?></th>
             <?php } ?>
             <th><?= lang('Sales.total') ?></th>
         </tr>
+        </thead>
+        <tbody>
 
         <?php
-        foreach ($cart as $line => $item) {
-            if ($item['print_option'] == PRINT_YES) {
-                ?>
+        $position = 0;
+
+foreach ($cart as $item) {
+    if ((int) $item['print_option'] === PRINT_YES) {
+        ?>
                 <tr class="item-row">
-                    <td><?= esc($item['item_number']) ?></td>
+                    <td><?= ++$position ?>.</td>
                     <?php if ($include_hsn): ?>
                         <td style="text-align: center;"><?= esc($item['hsn_code']) ?></td>
                     <?php endif; ?>
                     <td class="item-name"><?= ($item['is_serialized'] || $item['allow_alt_description']) && !empty($item['description']) ? esc($item['description']) : esc($item['name'] . ' ' . $item['attribute_values']) ?></td>
                     <td style="text-align: center;"><?= to_quantity_decimals($item['quantity']) ?></td>
-                    <td><?= to_currency($item['price']) ?></td>
-                    <td style="text-align: center;"><?= ($item['discount_type'] == FIXED) ? to_currency($item['discount']) : to_decimals($item['discount']) . '%' ?></td>
+                    <td class="invoice-number-cell"><?= to_currency($item['price']) ?></td>
+                    <td style="text-align: center;"><?= ($item['discount_type'] === FIXED) ? to_currency($item['discount']) : to_decimals($item['discount']) . '%' ?></td>
                     <?php if ($discount > 0): ?>
                         <td style="text-align: center;"><?= to_currency($item['discounted_total'] / $item['quantity']) ?></td>
                     <?php endif; ?>
-                    <td style="border-right: solid 1px; text-align: right;"><?= to_currency($item['discounted_total']) ?></td>
+                    <td class="invoice-number-cell"><?= to_currency($item['discounted_total']) ?></td>
                 </tr>
                 <?php if ($item['is_serialized']) { ?>
                     <tr class="item-row">
-                        <td class="item-description" colspan="<?= $invoice_columns - 1 ?>"></td>
+                        <td class="item-description" colspan="<?= $invoiceColumns - 1 ?>"></td>
                         <td style="text-align: center;"><?= esc($item['serialnumber'])    // TODO: `serialnumber` does not match variable naming conventions for this project.  Should be `serialNumber`?></td>
                     </tr>
         <?php
                 }
-            }
-        }
+    }
+}
 ?>
 
-        <tr>
-            <td class="blank" colspan="<?= $invoice_columns ?>" style="text-align: center;"><?= '&nbsp;' ?></td>
+        <tr class="invoice-subtotal">
+            <td colspan="<?= $invoiceColumns - 1 ?>"><?= lang('Sales.sub_total') ?></td>
+            <td class="invoice-number-cell" id="subtotal"><?= to_currency($subtotal) ?></td>
         </tr>
 
-        <tr>
-            <td colspan="<?= $invoice_columns - 3 ?>" class="blank-bottom"> </td>
-            <td colspan="2" class="total-line"><?= lang('Sales.sub_total') ?></td>
-            <td class="total-value" id="subtotal"><?= to_currency($subtotal) ?></td>
-        </tr>
-
-        <?php foreach ($taxes as $tax_group_index => $tax) { ?>
+        <?php foreach ($taxes as $tax) { ?>
             <tr>
-                <td colspan="<?= $invoice_columns - 3 ?>" class="blank"> </td>
-                <td colspan="2" class="total-line"><?= (float)$tax['tax_rate'] . '% ' . esc($tax['tax_group']) ?></td>
-                <td class="total-value" id="taxes"><?= to_currency_tax($tax['sale_tax_amount']) ?></td>
+                <td colspan="<?= $invoiceColumns - 1 ?>"><?= (float) $tax['tax_rate'] . '% ' . esc($tax['tax_group']) ?></td>
+                <td class="invoice-number-cell" id="taxes"><?= to_currency_tax($tax['sale_tax_amount']) ?></td>
             </tr>
         <?php } ?>
 
-        <tr>
-            <td colspan="<?= $invoice_columns - 3 ?>" class="blank"> </td>
-            <td colspan="2" class="total-line"><?= lang('Sales.total') ?></td>
-            <td class="total-value" id="total"><?= to_currency($total) ?></td>
+        <tr class="invoice-total">
+            <td colspan="<?= $invoiceColumns - 1 ?>"><?= lang('Sales.total') ?></td>
+            <td class="invoice-number-cell" id="total"><?= to_currency($total) ?></td>
         </tr>
 
         <?php
-$only_sale_check = false;
-$show_giftcard_remainder = false;
-foreach ($payments as $payment_id => $payment) {
-    $only_sale_check |= $payment['payment_type'] == lang('Sales.check');
-    $splitpayment = explode(':', $payment['payment_type']);    // TODO: $splitpayment does not meet variable naming standards for this project
-    $show_giftcard_remainder |= $splitpayment[0] == lang('Sales.giftcard');
+$onlySaleCheck         = false;
+$showGiftcardRemainder = false;
+
+foreach ($payments as $payment) {
+    $onlySaleCheck |= $payment['payment_type'] === lang('Sales.check');
+    $splitPayment = explode(':', $payment['payment_type']);
+    $showGiftcardRemainder |= $splitPayment[0] === lang('Sales.giftcard');
     ?>
             <tr>
-                <td colspan="<?= $invoice_columns - 3 ?>" class="blank"> </td>
-                <td colspan="2" class="total-line"><?= esc($splitpayment[0]) ?></td>
-                <td class="total-value" id="paid"><?= to_currency($payment['payment_amount'] * -1) ?></td>
+                <td colspan="<?= $invoiceColumns - 1 ?>"><?= esc($splitPayment[0]) ?></td>
+                <td class="invoice-number-cell" id="paid"><?= to_currency($payment['payment_amount'] * -1) ?></td>
             </tr>
         <?php } ?>
 
-        <?php if (isset($cur_giftcard_value) && $show_giftcard_remainder) { ?>
+        <?php if (isset($cur_giftcard_value) && $showGiftcardRemainder) { ?>
             <tr>
-                <td colspan="<?= $invoice_columns - 3 ?>" class="blank"> </td>
-                <td colspan="2" class="total-line"><?= lang('Sales.giftcard_balance') ?></td>
-                <td class="total-value" id="giftcard"><?= to_currency($cur_giftcard_value) ?></td>
+                <td colspan="<?= $invoiceColumns - 1 ?>"><?= lang('Sales.giftcard_balance') ?></td>
+                <td class="invoice-number-cell" id="giftcard"><?= to_currency($cur_giftcard_value) ?></td>
             </tr>
         <?php } ?>
 
         <?php if (!empty($payments)) { ?>
             <tr>
-                <td colspan="<?= $invoice_columns - 3 ?>" class="blank"> </td>
-                <td colspan="2" class="total-line"><?= lang($amount_change >= 0 ? ($only_sale_check ? 'Sales.check_balance' : 'Sales.change_due') : 'Sales.amount_due') ?></td>
-                <td class="total-value" id="change"><?= to_currency($amount_change) ?></td>
+                <td colspan="<?= $invoiceColumns - 1 ?>"><?= lang($amount_change >= 0 ? ($onlySaleCheck ? 'Sales.check_balance' : 'Sales.change_due') : 'Sales.amount_due') ?></td>
+                <td class="invoice-number-cell" id="change"><?= to_currency($amount_change) ?></td>
             </tr>
         <?php } ?>
 
+        </tbody>
     </table>
 
-    <div id="terms">
-        <div id="sale_return_policy">
-            <h5>
-                <span><?= nl2br(esc($config['payment_message'])) ?></span>
-                <span style="padding: 4%;"><?= empty($comments) ? esc($config['invoice_default_comments']) : lang('Sales.comments') . ': ' . esc($comments) ?></span>
-            </h5>
-            <div style="padding: 2%;"><?= nl2br(esc($config['return_policy'])) ?></div>
-        </div>
-        <div id="barcode">
+    <div class="invoice-notes">
+        <p><?= nl2br(esc($config['payment_message'])) ?></p>
+        <p><?= empty($comments) ? nl2br(esc($config['invoice_default_comments'])) : lang('Sales.comments') . ': ' . nl2br(esc($comments)) ?></p>
+        <p><?= nl2br(esc($config['return_policy'])) ?></p>
+    </div>
+
+    <div class="invoice-footer">
+        <div class="invoice-barcode">
             <?= $barcode ?><br>
-            <?= $sale_id ?>
+            <?= esc($sale_id) ?>
+        </div>
+        <div class="invoice-company-details">
+            <div>
+                <?php if ($config['receipt_show_company_name']) { ?>
+                    <strong><?= esc($config['company']) ?></strong><br>
+                <?php } ?>
+                <?= nl2br(esc($config['address'])) ?>
+            </div>
+            <div>
+                <?php foreach (['phone' => 'Config.phone', 'email' => 'Common.email', 'website' => 'Config.website', 'fax' => 'Config.fax'] as $field => $label) { ?>
+                    <?php if (($config[$field] ?? '') !== '') { ?>
+                        <div><?= esc(lang($label)) ?>: <?= esc($config[$field]) ?></div>
+                    <?php } ?>
+                <?php } ?>
+            </div>
+            <div>
+                <?php if (($config['tax_id'] ?? '') !== '') { ?>
+                    <div><?= esc(lang('Sales.tax_id')) ?>: <?= esc($config['tax_id']) ?></div>
+                <?php } ?>
+                <?php if (($config['account_number'] ?? '') !== '') { ?>
+                    <div><?= esc(lang('Sales.account_number')) ?>: <?= esc($config['account_number']) ?></div>
+                <?php } ?>
+            </div>
         </div>
     </div>
-</div>
+</main>
 
 <script type="text/javascript">
     $(window).on("load", function() {

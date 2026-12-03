@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Növ',
     'payments'                          => 'Ödənişlər',
     'payments_total'                    => 'Ödənişlərin Cəmi',
+    'position'                          => '',
     'price'                             => 'Qiymət',
     'print_after_sale'                  => 'Satışdan sonra Çap et',
     'quantity'                          => 'Miqdar',

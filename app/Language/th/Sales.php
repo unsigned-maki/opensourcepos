@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'ชำระโดย',
     'payments'                          => 'การชำระเงิน',
     'payments_total'                    => 'การชำระเงินทั้งหมด',
+    'position'                          => '',
     'price'                             => 'ราคา',
     'print_after_sale'                  => 'พิมพ์บิลหลังการขาย',
     'quantity'                          => 'จำนวน',

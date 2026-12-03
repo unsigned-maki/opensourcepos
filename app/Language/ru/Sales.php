@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Тип',
     'payments'                          => 'Оплаты',
     'payments_total'                    => 'Всего оплачено',
+    'position'                          => '',
     'price'                             => 'Цена',
     'print_after_sale'                  => 'Печатать после продажи',
     'quantity'                          => 'Кол-во',
