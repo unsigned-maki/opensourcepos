@@ -546,6 +546,11 @@ class Sales extends Secure_Controller
                     $referenceCode = trim($referenceCode);
                 }
                 $this->sale_lib->addPayment($paymentType, $amountTendered, $referenceCode);
+
+                if ($isAmazonPayment && $this->sale_lib->is_invoice_mode()
+                    && (string) $this->request->getPost('complete_after_payment') === '1') {
+                    return $this->postComplete();
+                }
             }
         }
 

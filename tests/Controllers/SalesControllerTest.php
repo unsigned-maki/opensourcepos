@@ -435,6 +435,31 @@ class SalesControllerTest extends CIUnitTestCase
         $this->assertSame([$paymentType, $paymentType], array_column($payments, 'payment_type'));
     }
 
+    public function testPostAddPayment_AcceptsAmazonReferenceWhenCompletingInvoice(): void
+    {
+        $this->loginAs($this->createCashierEmployee());
+        $this->seedCartLine(1, '100.00', $this->createTestItem(HAS_NO_STOCK));
+        $this->withSession(array_merge($this->session, ['sale_id' => NEW_ENTRY, 'sales_mode' => 'sale_invoice']));
+
+        $referenceCode = '001-1234567-1234567';
+        $response = $this->post('/sales/addPayment', [
+            'payment_type' => lang('Sales.amazon'),
+            'amount_tendered' => '100.00',
+            'reference_code' => $referenceCode,
+            'complete_after_payment' => '1',
+        ]);
+
+        $response->assertStatus(200);
+        $response->assertSee($referenceCode);
+        $response->assertSee('invoice-payment-references');
+
+        $payment = Database::connect()->table('sales_payments')
+            ->where('payment_type', lang('Sales.amazon'))
+            ->where('reference_code', $referenceCode)
+            ->get()->getRowArray();
+        $this->assertNotNull($payment);
+    }
+
     public function testPostAddPaymentRejectsMalformedAmountTendered(): void
     {
         $cashierId = $this->createCashierWithoutChangePriceGrant();

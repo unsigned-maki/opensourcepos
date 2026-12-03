@@ -805,6 +805,16 @@ if ($employee->has_grant('reports_sales', session('person_id'))) {
         });
 
         $('#finish_invoice_quote_button').click(function() {
+            <?php if ($mode === 'sale_invoice' && (bool) $config['invoice_enable']): ?>
+                const amazonPaymentType = <?= json_encode(lang('Sales.amazon'), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+                if (!paymentsCoverTotal && $('#payment_types').val() === amazonPaymentType) {
+                    const paymentForm = $('#add_payment_form');
+                    paymentForm.find('input[name="complete_after_payment"]').val('1');
+                    paymentForm.submit();
+                    return;
+                }
+            <?php endif; ?>
+
             $('#buttons_form').attr('action', "<?= "{$controller_name}/complete" ?>");
             $('#buttons_form').submit();
         });
