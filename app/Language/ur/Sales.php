@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => '',
     'invoice_number'                    => '',
     'invoice_number_duplicate'          => '',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => '',
     'invoice_total'                     => '',
     'invoice_type_custom_invoice'       => '',

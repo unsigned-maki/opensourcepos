@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Er werd geen email adres gevonden voor deze klant.',
     'invoice_number'                    => 'Factuur #',
     'invoice_number_duplicate'          => 'Factuurnummer {0} moet uniek zijn.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Factuur verstuurd naar',
     'invoice_total'                     => 'Totaal Factuur',
     'invoice_type_custom_invoice'       => 'Factuur (custom_invoice.php)',

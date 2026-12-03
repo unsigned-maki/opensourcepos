@@ -146,13 +146,17 @@ pre {
     text-align: right;
 }
 
-#meta td.meta-head {
+#meta .meta-head {
     text-align: left;
     background: #eee;
 }
 
 #meta-content {
     width: 300px;
+}
+
+#meta .invoice-payment-references td {
+    white-space: nowrap;
 }
 
 #items {

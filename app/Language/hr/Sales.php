@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Kupac nema ispravan e-mail',
     'invoice_number'                    => 'Faktura br.',
     'invoice_number_duplicate'          => 'Broj računa {0} mora biti jedinstven.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Faktura poslana',
     'invoice_total'                     => '',
     'invoice_type_custom_invoice'       => '',

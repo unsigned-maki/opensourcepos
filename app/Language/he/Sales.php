@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'ללקוח זה אין כתובת אימייל חוקית.',
     'invoice_number'                    => 'חשבונית #',
     'invoice_number_duplicate'          => 'מספר חשבונית {0} חייב להיות ייחודי.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'חשבונית נשלחה אל',
     'invoice_total'                     => 'סהכ חשבונית',
     'invoice_type_custom_invoice'       => 'חשבונית מותאמת אישית (custom_invoice.php)',

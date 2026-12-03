@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Този клиент няма валиден имейл адрес.',
     'invoice_number'                    => 'Фактура #',
     'invoice_number_duplicate'          => 'Номерът на фактурата {0} трябва да е уникален.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Фактура, изпратена до',
     'invoice_total'                     => 'Фактура общо',
     'invoice_type_custom_invoice'       => 'Ръчна фактура',

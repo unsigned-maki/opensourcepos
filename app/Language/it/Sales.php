@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Questo cliente non ha un indirizzo email valido.',
     'invoice_number'                    => 'Fattura #',
     'invoice_number_duplicate'          => 'Il numero di fattura {0} deve essere unico.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Fattura inviata a',
     'invoice_total'                     => 'Totale Fattura',
     'invoice_type_custom_invoice'       => 'Fattura Personalizzata (custom_invoice.php)',

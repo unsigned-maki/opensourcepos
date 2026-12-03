@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Mteja huyu hana anwani halali ya barua pepe.',
     'invoice_number'                    => 'Namba ya Ankara',
     'invoice_number_duplicate'          => 'Namba ya Ankara {0} lazima iwe ya kipekee.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Ankara imetumwa kwa',
     'invoice_total'                     => 'Jumla ya Ankara',
     'invoice_type_custom_invoice'       => 'Ankara Maalum (custom_invoice.php)',

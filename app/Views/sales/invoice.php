@@ -89,10 +89,7 @@ if (isset($error_message)) {
 
     .sales-invoice .invoice-brand {
         min-height: 23mm;
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 8mm;
+        text-align: right;
     }
 
     .sales-invoice .invoice-brand img {
@@ -118,6 +115,7 @@ if (isset($error_message)) {
 
     .sales-invoice .invoice-meta td {
         padding-left: 4mm;
+        text-align: right;
     }
 
     .sales-invoice h1 {
@@ -201,7 +199,6 @@ if (isset($error_message)) {
 
 <main class="sales-invoice">
     <div class="invoice-brand">
-        <div><?= view('sales/amazon_references', ['payments' => $payments]) ?></div>
         <?php if ($config['company_logo'] !== '') { ?>
             <img src="<?= esc(base_url('uploads/' . rawurlencode($config['company_logo'])), 'attr') ?>" alt="">
         <?php } ?>
@@ -222,6 +219,7 @@ if (isset($error_message)) {
                 <th scope="row"><?= lang('Common.date') ?></th>
                 <td><?= esc($transaction_date) ?></td>
             </tr>
+            <?= view('sales/amazon_references', ['payments' => $payments]) ?>
         </table>
     </div>
 

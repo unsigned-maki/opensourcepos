@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'ئەم کڕیارە ناونیشانی ئیمەیڵی دروستی نییە.',
     'invoice_number'                    => 'فاکتورە #',
     'invoice_number_duplicate'          => 'ژمارەی فاکتورە {0} دەبێت تایبەت بێت.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'فاکتورە نێردراوە بۆ',
     'invoice_total'                     => 'کۆی گشتی فاکتورە',
     'invoice_type_custom_invoice'       => 'فاکتورەی تایبەت (custom_invoice.php)',

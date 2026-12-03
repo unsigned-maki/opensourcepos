@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Bu müştərinin etibarlı e-poçt ünvanı yoxdur.',
     'invoice_number'                    => 'Qaimə #',
     'invoice_number_duplicate'          => 'Qaimə Nömrəsi {0} unikal olmalıdır.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Qaimə göndərildi',
     'invoice_total'                     => 'Qaimə Cəmi',
     'invoice_type_custom_invoice'       => 'Xüsusi Qaimə (custom_invoice.php)',

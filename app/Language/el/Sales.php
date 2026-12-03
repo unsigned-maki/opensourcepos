@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Ο Πελάτης δεν έχει έγκυρο λογαριασμό ταχυδρομείου.',
     'invoice_number'                    => 'Τιμολόγιο #',
     'invoice_number_duplicate'          => 'Ο Αριθμός Τιμολογίου {0} πρέπει να είναι μοναδικός.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Το Τιμολόγιο απεστάλη σε',
     'invoice_total'                     => 'Σύνολο Τιμολογίου',
     'invoice_type_custom_invoice'       => 'Προσαρμοσμένο Τιμολόγιο (custom_invoice.php)',

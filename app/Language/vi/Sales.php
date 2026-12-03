@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Khách hàng này không có địa chỉ thư điện tử hợp lệ.',
     'invoice_number'                    => 'Hóa đơn #',
     'invoice_number_duplicate'          => 'Số Hóa đơn {0} phải duy nhất.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Gửi Hóa đơn đến',
     'invoice_total'                     => 'Tổng hóa đơn',
     'invoice_type_custom_invoice'       => 'Hóa đơn tùy chọn (custom_invoice.php)',

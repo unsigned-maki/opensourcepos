@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'This customer does not have a valid email address.',
     'invoice_number'                    => 'Invoice #',
     'invoice_number_duplicate'          => 'Invoice Number {0} must be unique.',
+    'invoice_reference'                 => 'Reference',
     'invoice_sent'                      => 'Invoice sent to',
     'invoice_total'                     => 'Invoice Total',
     'invoice_type_custom_invoice'       => 'Custom Invoice (custom_invoice.php)',

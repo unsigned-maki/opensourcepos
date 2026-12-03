@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'У цього клієнта немає дійсної адреси електронної пошти.',
     'invoice_number'                    => 'Рахунок-фактура #',
     'invoice_number_duplicate'          => 'Номер рахунку-фактури {0} повинен бути унікальним.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Рахунок-фактуру надіслано',
     'invoice_total'                     => 'Сума рахунків-фактур',
     'invoice_type_custom_invoice'       => 'Рахунок-фактура для клієнта',

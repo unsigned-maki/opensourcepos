@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Bu müşterinin geçerli e-posta adresi yok.',
     'invoice_number'                    => 'Fatura #',
     'invoice_number_duplicate'          => 'Fatura Numarası {0} eşsiz olmalıdır.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Fatura gönderildi:',
     'invoice_total'                     => 'Fatura Toplamı',
     'invoice_type_custom_invoice'       => 'Özel Fatura (custom_invoice.php)',

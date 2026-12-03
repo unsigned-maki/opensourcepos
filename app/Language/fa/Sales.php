@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'این مشتری آدرس ایمیل معتبری ندارد.',
     'invoice_number'                    => 'صورتحساب #',
     'invoice_number_duplicate'          => 'فاکتور شماره {0} باید بی نظیر باشد.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'فاکتور ارسال شده به',
     'invoice_total'                     => 'فاکتور کل',
     'invoice_type_custom_invoice'       => 'فاکتور سفارشی (custom_invoice.php)',

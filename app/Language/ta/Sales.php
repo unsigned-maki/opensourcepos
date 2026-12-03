@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'இந்த வாடிக்கையாளருக்கு சரியான மின்னஞ்சல் முகவரி இல்லை.',
     'invoice_number'                    => 'விற்பனைச்சிட்டை #',
     'invoice_number_duplicate'          => 'விற்பனைச்சிட்டை எண் {0} தனித்துவமாக இருக்க வேண்டும்.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'விற்பனைச்சிட்டை அனுப்பப்பட்டது',
     'invoice_total'                     => 'விற்பனைச்சிட்டை மொத்தம்',
     'invoice_type_custom_invoice'       => 'தனிப்பயன் விலைப்பட்டியல் (custom_invoice.php)',

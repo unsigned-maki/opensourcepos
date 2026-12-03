@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'ลูกค้ารายนี้ไม่มีที่อยู่อีเมล',
     'invoice_number'                    => 'เลขใบแจ้งหนี้ #',
     'invoice_number_duplicate'          => 'ใบแจ้งหนี้หมายเลข {0} จะต้องไม่ซ้ำกัน',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'ส่งใบแจ้งหนี้ไปที่',
     'invoice_total'                     => 'ยอดรวมในใบแจ้งหนี้',
     'invoice_type_custom_invoice'       => 'ใบแจ้งหนี้ที่กำหนดเอง (custom_invoice.php)',

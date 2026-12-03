@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Adresa de email a acestui client nu este valida.',
     'invoice_number'                    => 'Factura #',
     'invoice_number_duplicate'          => 'Numărul facturii {0} trebuie să fie unic.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Factura trimisa catre',
     'invoice_total'                     => 'Total Factura',
     'invoice_type_custom_invoice'       => 'Factura Personalizata (custom_invoice.php)',

@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Dieser Kunde hat keine gültige Email Adresse.',
     'invoice_number'                    => 'Rechnungsnummer',
     'invoice_number_duplicate'          => 'Rechnungsnummer {0} muss eindeutig sein.',
+    'invoice_reference'                 => 'Referenz',
     'invoice_sent'                      => 'Rechnung gesendet an',
     'invoice_total'                     => 'Rechnungsbetrag',
     'invoice_type_custom_invoice'       => 'Benutzerdefinierte Rechnung (custom_invoice.php)',

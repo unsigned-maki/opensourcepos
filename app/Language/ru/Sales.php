@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'У этого клиента нет действующего адреса электронной почты.',
     'invoice_number'                    => 'Накладная №',
     'invoice_number_duplicate'          => 'Номер накладной {0} должен быть уникальным.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Накладная отправлена',
     'invoice_total'                     => 'Итого по накладной',
     'invoice_type_custom_invoice'       => 'Пользовательская накладная (custom_invoice.php)',

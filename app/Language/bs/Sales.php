@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Kupac nema važeću adresu e-pošte.',
     'invoice_number'                    => 'Broj fakture',
     'invoice_number_duplicate'          => 'Broj fakture {0} mora biti jedinstven.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Faktura poslata',
     'invoice_total'                     => 'Ukupan iznos fakture',
     'invoice_type_custom_invoice'       => 'Prilagođena faktura (custom_invoice.php)',

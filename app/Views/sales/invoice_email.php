@@ -34,7 +34,6 @@
         ?>
 
         <div id="page-wrap">
-            <?= view('sales/amazon_references', ['payments' => $payments]) ?>
             <div id="header"><?= lang('Sales.invoice') ?></div>
             <table id="info">
                 <tr>
@@ -64,6 +63,7 @@
                                 <td class="meta-head"><?= lang('Common.date') ?></td>
                                 <td><?= esc($transaction_date) ?></td>
                             </tr>
+                            <?= view('sales/amazon_references', ['payments' => $payments]) ?>
                             <?php if ($amount_due > 0) { ?>
                                 <tr>
                                     <td class="meta-head"><?= lang('Sales.amount_due') ?></td>

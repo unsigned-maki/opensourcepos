@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Zákazníl nemá platný e-mail.',
     'invoice_number'                    => 'Faktura č',
     'invoice_number_duplicate'          => 'Číslo faktury {0} musí být jedinečné.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Faktura odeslána',
     'invoice_total'                     => '',
     'invoice_type_custom_invoice'       => '',

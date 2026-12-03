@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Pelanggan ini tidak memiliki alamat email yang valid.',
     'invoice_number'                    => 'Nomor Nota',
     'invoice_number_duplicate'          => 'Nomor nota {0} harus unik.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Faktur dikirim kepada',
     'invoice_total'                     => 'Total faktur',
     'invoice_type_custom_invoice'       => 'Faktur kustom (custom_invoice.php)',

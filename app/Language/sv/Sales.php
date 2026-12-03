@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Den här kunden har ingen giltig e-postadress.',
     'invoice_number'                    => 'Faktura #',
     'invoice_number_duplicate'          => 'Fakturanummer {0} måste vara unikt.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Faktura skickad till',
     'invoice_total'                     => 'Faktura totalt',
     'invoice_type_custom_invoice'       => 'Anpassad faktura (custom_invoice.php)',

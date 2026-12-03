@@ -84,6 +84,7 @@ return [
     'invoice_no_email'                  => 'Ennek a vásárlónak nincs érvényes email címe',
     'invoice_number'                    => 'Számla #',
     'invoice_number_duplicate'          => 'A(z) {0} számla sorszámának egyedinek kell lennie.',
+    'invoice_reference'                 => '',
     'invoice_sent'                      => 'Számla elküldve',
     'invoice_total'                     => '',
     'invoice_type_custom_invoice'       => '',
