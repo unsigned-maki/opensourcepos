@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Btw-nummer',
     'add_payment'                       => 'Betaal',
+    'amazon'                            => '',
     'amount_due'                        => 'Te betalen',
     'amount_due_not_covered'            => 'De betalingen dekken het verschuldigde bedrag niet.',
     'amount_tendered'                   => 'Ontvangen bedrag',

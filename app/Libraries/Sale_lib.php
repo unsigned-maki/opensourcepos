@@ -590,13 +590,17 @@ class Sale_lib
     public function addPayment(string $paymentId, string $paymentAmount, ?string $referenceCode = null, int $cashAdjustment = CASH_ADJUSTMENT_FALSE): void
     {
         $payments = $this->getPayments();
-        if (isset($payments[$paymentId])) {
-            // payment_method already exists, add to payment_amount
-            $payments[$paymentId]['payment_amount'] = bcadd($payments[$paymentId]['payment_amount'], $paymentAmount);
+        $paymentKey = $paymentId;
+        if ($paymentId === lang('Sales.amazon') && $referenceCode !== null && $referenceCode !== '') {
+            $paymentKey .= ':' . hash('sha256', $referenceCode);
+        }
+
+        if (isset($payments[$paymentKey])) {
+            $payments[$paymentKey]['payment_amount'] = bcadd($payments[$paymentKey]['payment_amount'], $paymentAmount);
         } else {
             // Add to existing array
             $payment = [
-                $paymentId => [
+                $paymentKey => [
                     'payment_type'    => $paymentId,
                     'payment_amount'  => $paymentAmount,
                     'cash_refund'     => 0,

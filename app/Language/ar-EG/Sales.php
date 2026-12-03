@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'حساب',
     'add_payment'                       => 'إضافة دفع',
+    'amazon'                            => '',
     'amount_due'                        => 'المبلغ المطلوب',
     'amount_due_not_covered'            => 'المدفوعات لا تغطي المبلغ المستحق.',
     'amount_tendered'                   => 'المبلغ المدفوع',

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Номер рахунку',
     'add_payment'                       => 'Додати платіж',
+    'amazon'                            => '',
     'amount_due'                        => 'Сума заборгованості',
     'amount_due_not_covered'            => 'Платежі не покривають суму до сплати.',
     'amount_tendered'                   => 'Запропонована сума',

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Hesab #',
     'add_payment'                       => 'Ödəniş Əlavə Et',
+    'amazon'                            => '',
     'amount_due'                        => 'Qalıq Məbləğ',
     'amount_due_not_covered'            => 'Ödənişlər ödəniləcək məbləği əhatə etmir.',
     'amount_tendered'                   => 'Ödənilən Məbləğ',

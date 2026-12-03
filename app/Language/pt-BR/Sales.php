@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Montante º',
     'add_payment'                       => 'Pagar',
+    'amazon'                            => '',
     'amount_due'                        => 'Diferença',
     'amount_due_not_covered'            => 'Os pagamentos não cobrem o valor devido.',
     'amount_tendered'                   => 'A Pagar',

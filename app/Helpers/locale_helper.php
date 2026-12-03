@@ -288,6 +288,7 @@ function get_reference_code_payment_types(): array
     return [
         lang('Sales.debit'),
         lang('Sales.credit'),
+        lang('Sales.amazon'),
     ];
 }
 

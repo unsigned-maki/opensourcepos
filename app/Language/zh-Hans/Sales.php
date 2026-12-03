@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => '新增付款',
+    'amazon'                            => '',
     'amount_due'                        => '商品金額',
     'amount_due_not_covered'            => '付款金额未覆盖应付金额。',
     'amount_tendered'                   => '已收帳款',

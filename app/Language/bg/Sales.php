@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Номер на акаунт',
     'add_payment'                       => 'Добавяне на плащане',
+    'amazon'                            => '',
     'amount_due'                        => 'Дължима сума',
     'amount_due_not_covered'            => 'Плащанията не покриват дължимата сума.',
     'amount_tendered'                   => 'Предоставена сума',

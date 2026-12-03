@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Cont #',
     'add_payment'                       => 'Adauga Plata',
+    'amazon'                            => '',
     'amount_due'                        => 'Suma datorata',
     'amount_due_not_covered'            => 'Plățile nu acoperă suma datorată.',
     'amount_tendered'                   => 'Suma Oferita',

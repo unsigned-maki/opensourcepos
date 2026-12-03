@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'חשבון מס #',
     'add_payment'                       => 'הוסף תשלום',
+    'amazon'                            => '',
     'amount_due'                        => 'סכום לתשלום',
     'amount_due_not_covered'            => 'התשלומים אינם מכסים את הסכום לתשלום.',
     'amount_tendered'                   => 'סכום ההצעה',

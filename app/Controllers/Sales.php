@@ -437,6 +437,8 @@ class Sales extends Secure_Controller
         $isReturnMode = $this->sale_lib->get_mode() === 'return';
         $amountTenderedRule = $isReturnMode ? 'trim|required|decimal_locale' : 'trim|required|decimal_locale|nonNegativeDecimal';
 
+        $isAmazonPayment = $paymentType === lang('Sales.amazon');
+
         if ($paymentType === lang('Sales.giftcard')) {
             $rules    = ['amount_tendered' => 'trim|required|integer'];
             $messages = ['amount_tendered' => lang('Sales.must_enter_numeric_giftcard')];
@@ -445,7 +447,9 @@ class Sales extends Secure_Controller
             $max      = (int)($this->config['payment_reference_code_max'] ?? 20);
             $rules    = [
                 'amount_tendered' => $amountTenderedRule,
-                'reference_code'  => "trim|required|alpha_numeric|min_length[$min]|max_length[$max]",
+                'reference_code'  => $isAmazonPayment
+                    ? 'trim|required|max_length[40]'
+                    : "trim|required|alpha_numeric|min_length[$min]|max_length[$max]",
             ];
             $messages = [
                 'amount_tendered' => [
@@ -538,6 +542,9 @@ class Sales extends Secure_Controller
             } else {
                 $amountTendered = parse_decimals($this->request->getPost('amount_tendered'));
                 $referenceCode = $this->request->getPost('reference_code');
+                if ($isAmazonPayment) {
+                    $referenceCode = trim($referenceCode);
+                }
                 $this->sale_lib->addPayment($paymentType, $amountTendered, $referenceCode);
             }
         }
@@ -1655,7 +1662,9 @@ class Sales extends Secure_Controller
             $min = (int)($this->config['payment_reference_code_min'] ?? 3);
             $max = (int)($this->config['payment_reference_code_max'] ?? 40);
             $rules = [
-                'reference_code_new' => "trim|required|alpha_numeric|min_length[$min]|max_length[$max]",
+                'reference_code_new' => $paymentTypeNewCheck === lang('Sales.amazon')
+                    ? 'trim|required|max_length[40]'
+                    : "trim|required|alpha_numeric|min_length[$min]|max_length[$max]",
             ];
             $messages = [
                 'reference_code_new' => [
@@ -1710,7 +1719,9 @@ class Sales extends Secure_Controller
         $paymentId = NEW_ENTRY;
         $paymentAmountNew = $this->request->getPost('payment_amount_new');
         $paymentType = $this->request->getPost('payment_type_new', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $referenceCodeNew = $this->request->getPost('reference_code_new', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: null;
+        $referenceCodeNew = $paymentType === lang('Sales.amazon')
+            ? trim((string) $this->request->getPost('reference_code_new'))
+            : ($this->request->getPost('reference_code_new', FILTER_SANITIZE_FULL_SPECIAL_CHARS) ?: null);
 
         if ($paymentType != PAYMENT_TYPE_UNASSIGNED && !empty($paymentAmountNew)) {
             $paymentAmount = parse_decimals($paymentAmountNew);

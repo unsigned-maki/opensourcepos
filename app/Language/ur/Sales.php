@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'اکاوٗنٹ',
     'add_payment'                       => '',
+    'amazon'                            => '',
     'amount_due'                        => '',
     'amount_due_not_covered'            => 'ادائیگیاں واجب الادا رقم کو پورا نہیں کرتیں۔',
     'amount_tendered'                   => '',

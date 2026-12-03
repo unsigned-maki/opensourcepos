@@ -532,7 +532,12 @@ if ($employee->has_grant('reports_sales', session('person_id'))) {
                             <?php foreach ($payments as $payment_id => $payment) { ?>
                                 <tr>
                                     <td><?= anchor("{$controller_name}/deletePayment/" . esc(base64url_encode($payment_id), 'url'), '<span class="glyphicon glyphicon-trash"></span>') ?></td>
-                                    <td><?= $payment['payment_type'] ?></td>
+                                    <td>
+                                        <?= esc($payment['payment_type']) ?>
+                                        <?php if ($payment['payment_type'] === lang('Sales.amazon') && ($payment['reference_code'] ?? '') !== ''): ?>
+                                            (<?= esc($payment['reference_code']) ?>)
+                                        <?php endif; ?>
+                                    </td>
                                     <td style="text-align: right;"><?= to_currency($payment['payment_amount']) ?></td>
                                 </tr>
                             <?php } ?>

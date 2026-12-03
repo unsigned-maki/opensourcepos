@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Betaling toevoegen',
+    'amazon'                            => '',
     'amount_due'                        => 'Te betalen bedrag',
     'amount_due_not_covered'            => 'De betalingen dekken het verschuldigde bedrag niet.',
     'amount_tendered'                   => 'Betaald bedrag',

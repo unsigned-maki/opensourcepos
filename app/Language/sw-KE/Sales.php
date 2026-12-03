@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Nambari ya Akaunti',
     'add_payment'                       => 'Ongeza Malipo',
+    'amazon'                            => '',
     'amount_due'                        => 'Kiasi Kinachodaiwa',
     'amount_due_not_covered'            => 'Malipo hayafikii kiwango kinachodaiwa.',
     'amount_tendered'                   => 'Kiasi Kilicholipwa',

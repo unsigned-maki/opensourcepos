@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Счет №',
     'add_payment'                       => 'Добавить оплату',
+    'amazon'                            => '',
     'amount_due'                        => 'Сумма к оплате',
     'amount_due_not_covered'            => 'Платежи не покрывают причитающуюся сумму.',
     'amount_tendered'                   => 'Внесенная сумма',

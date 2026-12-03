@@ -958,6 +958,7 @@ class Sale extends Model
     public function get_payment_options(bool $giftcard = true, bool $reward_points = true): array
     {
         $payments = get_payment_options();
+        $payments[lang('Sales.amazon')] = lang('Sales.amazon');
 
         if ($giftcard) {
             $payments[lang('Sales.giftcard')] = lang('Sales.giftcard');

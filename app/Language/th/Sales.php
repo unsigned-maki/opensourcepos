@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'บัญชี #',
     'add_payment'                       => 'เพิ่มบิล',
+    'amazon'                            => '',
     'amount_due'                        => 'ยอดค้างชำระ',
     'amount_due_not_covered'            => 'การชำระเงินไม่ครอบคลุมจำนวนที่ต้องชำระ',
     'amount_tendered'                   => 'ชำระเข้ามา',

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => '',
+    'amazon'                            => '',
     'amount_due'                        => '',
     'amount_due_not_covered'            => 'Betalingene dekker ikke det skyldige beløpet.',
     'amount_tendered'                   => '',

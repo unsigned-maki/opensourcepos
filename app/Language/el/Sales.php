@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Λογαριασμός #',
     'add_payment'                       => 'Προσθήκη Πληρωμής',
+    'amazon'                            => '',
     'amount_due'                        => 'Ποσό επιστροφής',
     'amount_due_not_covered'            => 'Οι πληρωμές δεν καλύπτουν το οφειλόμενο ποσό.',
     'amount_tendered'                   => 'Ποσό Είσπραξης',

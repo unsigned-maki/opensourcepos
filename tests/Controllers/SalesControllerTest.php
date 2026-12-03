@@ -415,6 +415,26 @@ class SalesControllerTest extends CIUnitTestCase
         $this->assertArrayNotHasKey($forgedPaymentType, (array) $payments);
     }
 
+    public function testPostAddPayment_AcceptsDistinctAmazonOrderReferences(): void
+    {
+        $this->loginAs($this->createCashierWithoutChangePriceGrant());
+        $this->seedCartLine(1, '10.00', $this->createTestItem());
+
+        $paymentType = lang('Sales.amazon');
+        foreach (['001-1234567-1234567', '002-1234567-1234567'] as $referenceCode) {
+            $this->post('/sales/addPayment', [
+                'payment_type'    => $paymentType,
+                'amount_tendered' => '5.00',
+                'reference_code'  => $referenceCode,
+            ])->assertStatus(200);
+            $this->withSession(Services::session()->get());
+        }
+
+        $payments = Services::session()->get('sales_payments');
+        $this->assertSame(['001-1234567-1234567', '002-1234567-1234567'], array_column($payments, 'reference_code'));
+        $this->assertSame([$paymentType, $paymentType], array_column($payments, 'payment_type'));
+    }
+
     public function testPostAddPaymentRejectsMalformedAmountTendered(): void
     {
         $cashierId = $this->createCashierWithoutChangePriceGrant();

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => '',
+    'amazon'                            => '',
     'amount_due'                        => '',
     'amount_due_not_covered'            => 'Hindi sapat ang mga bayad para sa kabuuang dapat bayaran.',
     'amount_tendered'                   => '',

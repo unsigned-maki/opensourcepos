@@ -3,6 +3,7 @@
 return [
     'account_number'                    => 'Hesap Numarası',
     'add_payment'                       => 'Ödeme Ekle',
+    'amazon'                            => '',
     'amount_due'                        => 'Kalan Ödeme',
     'amount_due_not_covered'            => 'Ödemeler, ödenmesi gereken tutarı karşılamıyor.',
     'amount_tendered'                   => 'Ödenen Tutar',

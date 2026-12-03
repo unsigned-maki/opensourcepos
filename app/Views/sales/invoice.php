@@ -89,7 +89,10 @@ if (isset($error_message)) {
 
     .sales-invoice .invoice-brand {
         min-height: 23mm;
-        text-align: right;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8mm;
     }
 
     .sales-invoice .invoice-brand img {
@@ -198,6 +201,7 @@ if (isset($error_message)) {
 
 <main class="sales-invoice">
     <div class="invoice-brand">
+        <div><?= view('sales/amazon_references', ['payments' => $payments]) ?></div>
         <?php if ($config['company_logo'] !== '') { ?>
             <img src="<?= esc(base_url('uploads/' . rawurlencode($config['company_logo'])), 'attr') ?>" alt="">
         <?php } ?>

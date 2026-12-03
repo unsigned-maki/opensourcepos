@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Zahlung',
+    'amazon'                            => '',
     'amount_due'                        => 'fälliger Betrag',
     'amount_due_not_covered'            => 'Die Zahlungen decken den fälligen Betrag nicht.',
     'amount_tendered'                   => 'Erhalten',

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Aggiungi Pagamento',
+    'amazon'                            => '',
     'amount_due'                        => 'Importo Dovuto',
     'amount_due_not_covered'            => 'I pagamenti non coprono l\'importo dovuto.',
     'amount_tendered'                   => 'Importo Offerto',

@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => 'Fiz. hozzáad.',
+    'amazon'                            => '',
     'amount_due'                        => 'Fennmaradó',
     'amount_due_not_covered'            => 'A befizetések nem fedezik az esedékes összeget.',
     'amount_tendered'                   => 'Összeg',

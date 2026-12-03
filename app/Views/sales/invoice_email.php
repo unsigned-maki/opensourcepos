@@ -34,6 +34,7 @@
         ?>
 
         <div id="page-wrap">
+            <?= view('sales/amazon_references', ['payments' => $payments]) ?>
             <div id="header"><?= lang('Sales.invoice') ?></div>
             <table id="info">
                 <tr>

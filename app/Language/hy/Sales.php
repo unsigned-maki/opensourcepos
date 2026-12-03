@@ -3,6 +3,7 @@
 return [
     'account_number'                    => '',
     'add_payment'                       => '',
+    'amazon'                            => '',
     'amount_due'                        => '',
     'amount_due_not_covered'            => 'Վճարումները չեն ծածկում վճարման ենթակա գումարը.',
     'amount_tendered'                   => '',
