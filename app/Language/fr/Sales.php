@@ -139,6 +139,7 @@ return [
     'payment_type'                      => '',
     'payments'                          => '',
     'payments_total'                    => 'Total Paiements',
+    'position'                          => '',
     'price'                             => 'Prix',
     'print_after_sale'                  => 'Imprimer un recu après vente',
     'quantity'                          => 'Qté',

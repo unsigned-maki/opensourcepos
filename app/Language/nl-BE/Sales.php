@@ -139,6 +139,7 @@ return [
     'payment_type'                      => '',
     'payments'                          => '',
     'payments_total'                    => 'Betaald bedrag',
+    'position'                          => '',
     'price'                             => 'Prijs',
     'print_after_sale'                  => 'Print Ticket',
     'quantity'                          => 'Aantal',

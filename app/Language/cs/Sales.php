@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Typ',
     'payments'                          => '',
     'payments_total'                    => 'Uhrazeno',
+    'position'                          => '',
     'price'                             => 'Cena',
     'print_after_sale'                  => 'Vytisknout automaticky',
     'quantity'                          => 'ks',

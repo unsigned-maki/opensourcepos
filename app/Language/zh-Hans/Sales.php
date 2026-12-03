@@ -139,6 +139,7 @@ return [
     'payment_type'                      => '',
     'payments'                          => '',
     'payments_total'                    => '',
+    'position'                          => '',
     'price'                             => '價格',
     'print_after_sale'                  => '出貨時打印收據',
     'quantity'                          => '數量.',

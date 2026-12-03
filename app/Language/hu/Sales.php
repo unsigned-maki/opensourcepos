@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Típus',
     'payments'                          => '',
     'payments_total'                    => 'Fizetve eddig:',
+    'position'                          => '',
     'price'                             => 'Ár',
     'print_after_sale'                  => 'Nyomtatás eladás után',
     'quantity'                          => 'Menny.',

@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'Typ',
     'payments'                          => '',
     'payments_total'                    => 'Betalningar Totalt',
+    'position'                          => '',
     'price'                             => 'Pris',
     'print_after_sale'                  => 'Skriv ut efter försäljning',
     'quantity'                          => 'Antal',

@@ -139,6 +139,7 @@ return [
     'payment_type'                      => 'طريقة',
     'payments'                          => '',
     'payments_total'                    => 'إجمالى المدفوعات',
+    'position'                          => '',
     'price'                             => 'السعر',
     'print_after_sale'                  => 'اطبع بعد عملية البيع',
     'quantity'                          => 'الكمية',
